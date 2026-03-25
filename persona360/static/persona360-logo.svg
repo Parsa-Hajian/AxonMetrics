@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Background circle -->
+  <circle cx="24" cy="24" r="22" fill="#1A1A4E"/>
+  <!-- 360 arc -->
+  <path d="M24 4 A20 20 0 1 1 20 4.4" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arrow tip on arc -->
+  <polygon points="20,2 20,8 15,5" fill="#F59E0B"/>
+  <!-- Person icon -->
+  <circle cx="24" cy="18" r="5" fill="#F59E0B"/>
+  <path d="M15 34 Q15 26 24 26 Q33 26 33 34" fill="#F59E0B"/>
+</svg>

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero-section text-center text-white py-5">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-3">Build, segment, and target your audience</h1>
+        <p class="lead mb-4" style="max-width:640px;margin:auto;">
+            Persona360 by Axon Metrics combines multi-dimensional user segmentation
+            with intelligent ad-to-segment matching &mdash; all from a single platform.
+        </p>
+        <a href="{{ url_for('seg.index') }}" class="btn btn-amber btn-lg me-2">
+            <i class="bi bi-pie-chart-fill me-1"></i> Open Segmentation
+        </a>
+        <a href="{{ url_for('ad_match.upload') }}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-bullseye me-1"></i> Ad Matcher
+        </a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card card-feature h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-pie-chart-fill"></i>
+                    </div>
+                    <h3 class="fw-bold">Segmentation Engine</h3>
+                    <p class="text-muted mb-4">
+                        Ten built-in segmentation dimensions &mdash; geographic, demographic,
+                        engagement, interest, lifecycle, RFM, cohort, channel, campaign, and
+                        onboarding &mdash; with progressive filtering and predictive models.
+                    </p>
+                    <a href="{{ url_for('seg.index') }}" class="btn btn-indigo">
+                        Launch Segmentation <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-feature h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h3 class="fw-bold">Ad Matcher</h3>
+                    <p class="text-muted mb-4">
+                        Describe your ad creative and let Persona360 find the best audience
+                        segments. Scores category alignment, demographic fit, behavioral
+                        receptivity, and lifecycle stage.
+                    </p>
+                    <a href="{{ url_for('ad_match.upload') }}" class="btn btn-indigo">
+                        Launch Ad Matcher <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h4 class="fw-bold mb-4">How It Works</h4>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="step-number">1</div>
+                <h6 class="fw-bold mt-2">Load Data</h6>
+                <p class="text-muted small">25,000 demo users with events, orders, and campaign interactions.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-number">2</div>
+                <h6 class="fw-bold mt-2">Segment</h6>
+                <p class="text-muted small">Apply any of 10 segmentation dimensions to classify your audience.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-number">3</div>
+                <h6 class="fw-bold mt-2">Filter</h6>
+                <p class="text-muted small">Progressive pipeline narrows your audience step by step.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-number">4</div>
+                <h6 class="fw-bold mt-2">Target</h6>
+                <p class="text-muted small">Match ads to the right segments or export your audience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

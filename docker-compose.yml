@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  platformwatch:
+    build: ./platformwatch
+    container_name: platformwatch
+    ports:
+      - "10000:10000"
+    environment:
+      - FLASK_SECRET=pw-change-this-in-production
+    volumes:
+      - pw-data:/app/data
+    restart: unless-stopped
+
+  persona360:
+    build: ./persona360
+    container_name: persona360
+    ports:
+      - "10001:10001"
+    environment:
+      - FLASK_SECRET=p3-change-this-in-production
+    volumes:
+      - p3-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  pw-data:
+  p3-data:

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block title %}Ad Matcher{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:800px;">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-bullseye text-amber me-2"></i>Ad Matcher</h2>
+        <p class="text-muted">Describe your ad and find the best audience segments.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form id="adForm" onsubmit="analyzeAd(event)">
+                <!-- Headline -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Headline <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="adHeadline" required
+                           placeholder="e.g. Summer Tech Sale - Up to 60% Off">
+                </div>
+
+                <!-- Body -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Body Copy <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="adBody" rows="4" required
+                              placeholder="Write your ad body text here..."></textarea>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Product Category</label>
+                    <select class="form-select" id="adCategory">
+                        <option value="">Auto-detect from text</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Objective -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Campaign Objective</label>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="objective" value="Awareness" id="objAware" checked>
+                            <label class="form-check-label" for="objAware">Awareness</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="objective" value="Engagement" id="objEngage">
+                            <label class="form-check-label" for="objEngage">Engagement</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="objective" value="Conversion" id="objConvert">
+                            <label class="form-check-label" for="objConvert">Conversion</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="objective" value="Retention" id="objRetain">
+                            <label class="form-check-label" for="objRetain">Retention</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional targeting -->
+                <div class="border rounded p-3 mb-3" style="background:#fafafa;">
+                    <h6 class="fw-bold small mb-3">Optional Targeting</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small">Age Min</label>
+                            <input type="number" class="form-control form-control-sm" id="ageMin" min="18" max="65" placeholder="18">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">Age Max</label>
+                            <input type="number" class="form-control form-control-sm" id="ageMax" min="18" max="65" placeholder="65">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">Gender Preference</label>
+                            <select class="form-select form-select-sm" id="adGender">
+                                <option value="">Any</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label class="form-label small">Budget Tier</label>
+                            <select class="form-select form-select-sm" id="budgetTier">
+                                <option value="">Not specified</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-amber btn-lg w-100" id="submitBtn">
+                    <i class="bi bi-search me-1"></i> Find Best Segments
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingArea" class="text-center py-5" style="display:none;">
+        <div class="spinner-border text-warning" role="status"></div>
+        <p class="mt-2 text-muted">Analyzing your ad against all segments...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="resultsArea" style="display:none;"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function analyzeAd(e) {
+    e.preventDefault();
+    const loading = document.getElementById('loadingArea');
+    const results = document.getElementById('resultsArea');
+    loading.style.display = '';
+    results.style.display = 'none';
+
+    const payload = {
+        headline: document.getElementById('adHeadline').value,
+        body: document.getElementById('adBody').value,
+        category: document.getElementById('adCategory').value,
+        objective: document.querySelector('input[name="objective"]:checked').value,
+        target_age_min: document.getElementById('ageMin').value || null,
+        target_age_max: document.getElementById('ageMax').value || null,
+        target_gender: document.getElementById('adGender').value || null,
+        budget_tier: document.getElementById('budgetTier').value || null,
+    };
+
+    try {
+        const res = await fetch('/ad-match/api/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        loading.style.display = 'none';
+        renderResults(data, results);
+    } catch (err) {
+        loading.style.display = 'none';
+        results.innerHTML = `<div class="alert alert-danger mt-3">Error: ${err.message}</div>`;
+        results.style.display = '';
+    }
+}
+
+function renderResults(data, container) {
+    const COLORS = ['#10B981','#3B82F6','#F59E0B','#EF4444','#8B5CF6'];
+    const matches = data.matches || [];
+
+    let html = `
+        <div class="card border-0 shadow-sm mt-4 mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold"><i class="bi bi-megaphone me-1"></i> Ad Summary</h6>
+                <p class="small mb-1"><strong>Headline:</strong> ${data.ad_summary.headline}</p>
+                <p class="small mb-1"><strong>Category:</strong> ${data.ad_summary.category || 'Auto-detected'}</p>
+                <p class="small mb-0"><strong>Objective:</strong> ${data.ad_summary.objective}</p>
+            </div>
+        </div>
+    `;
+
+    if (matches.length === 0) {
+        html += '<div class="alert alert-warning">No matching segments found. Try adjusting your ad copy or targeting.</div>';
+    } else {
+        // Comparison chart
+        html += `<div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart me-1"></i> Segment Comparison</h6>
+                <canvas id="comparisonChart" height="200"></canvas>
+            </div>
+        </div>`;
+
+        // Match cards
+        html += '<h5 class="fw-bold mt-4 mb-3">Top ' + matches.length + ' Recommended Segments</h5>';
+        matches.forEach((m, i) => {
+            const color = COLORS[i % COLORS.length];
+            const scoreColor = m.composite_score >= 70 ? '#10B981' : m.composite_score >= 50 ? '#F59E0B' : '#EF4444';
+            html += `
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge" style="background:${color}">#${i+1}</span>
+                            <strong class="ms-2">${m.segment_description}</strong>
+                        </div>
+                        <span class="fs-4 fw-bold" style="color:${scoreColor}">${m.composite_score}</span>
+                    </div>
+                    <div class="score-bar mb-2" style="height:10px;">
+                        <div class="score-fill" style="width:${m.composite_score}%;background:${scoreColor};"></div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-auto">
+                            <span class="badge bg-light text-dark"><i class="bi bi-people"></i> ${m.estimated_reach.toLocaleString()} users</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-light text-dark"><i class="bi bi-hand-index"></i> ${(m.predicted_engagement_rate * 100).toFixed(1)}% est. engagement</span>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-2">${m.explanation}</p>
+                    <div class="row g-1">
+                        <div class="col-3">
+                            <div class="small text-muted">Category</div>
+                            <div class="score-bar"><div class="score-fill" style="width:${m.scores.category}%;background:#3B82F6"></div></div>
+                            <div class="small">${m.scores.category}</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="small text-muted">Demographic</div>
+                            <div class="score-bar"><div class="score-fill" style="width:${m.scores.demographic}%;background:#10B981"></div></div>
+                            <div class="small">${m.scores.demographic}</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="small text-muted">Behavioral</div>
+                            <div class="score-bar"><div class="score-fill" style="width:${m.scores.behavioral}%;background:#F59E0B"></div></div>
+                            <div class="small">${m.scores.behavioral}</div>
+                        </div>
+                        <div class="col-3">
+                            <div class="small text-muted">Lifecycle</div>
+                            <div class="score-bar"><div class="score-fill" style="width:${m.scores.lifecycle}%;background:#8B5CF6"></div></div>
+                            <div class="small">${m.scores.lifecycle}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        });
+    }
+
+    container.innerHTML = html;
+    container.style.display = '';
+
+    // Render comparison chart
+    if (matches.length > 0) {
+        const canvas = document.getElementById('comparisonChart');
+        new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels: matches.map((m, i) => `#${i+1}`),
+                datasets: [
+                    { label: 'Category', data: matches.map(m => m.scores.category), backgroundColor: '#3B82F6' },
+                    { label: 'Demographic', data: matches.map(m => m.scores.demographic), backgroundColor: '#10B981' },
+                    { label: 'Behavioral', data: matches.map(m => m.scores.behavioral), backgroundColor: '#F59E0B' },
+                    { label: 'Lifecycle', data: matches.map(m => m.scores.lifecycle), backgroundColor: '#8B5CF6' },
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: { stacked: false, grid: { display: false } },
+                    y: { beginAtZero: true, max: 100, grid: { color: '#f0f0f0' } }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } }
+                }
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

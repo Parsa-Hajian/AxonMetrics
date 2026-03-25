@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlatformWatch Technical Documentation &mdash; Axon Metrics</title>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --clr-bg:       #ffffff;
+    --clr-text:     #1a1a1a;
+    --clr-muted:    #555555;
+    --clr-border:   #d0d0d0;
+    --clr-accent:   #2c5f8a;
+    --clr-accent-lt:#eaf1f8;
+    --clr-code-bg:  #f5f5f0;
+    --clr-green:    #2e7d32;
+    --clr-yellow:   #f9a825;
+    --clr-red:      #c62828;
+    --clr-gray:     #9e9e9e;
+    --font-serif:   "Georgia", "Times New Roman", serif;
+    --font-mono:    "Menlo", "Consolas", "Liberation Mono", monospace;
+    --font-sans:    "Helvetica Neue", "Arial", sans-serif;
+    --max-w:        860px;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: var(--font-serif);
+    color: var(--clr-text);
+    background: var(--clr-bg);
+    line-height: 1.72;
+    padding: 2rem 1.5rem 4rem;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Typography ───────────────────────────────────────── */
+  h1, h2, h3, h4, h5 { font-family: var(--font-sans); font-weight: 600; color: var(--clr-text); }
+  h1 { font-size: 1.85rem; margin: 2.5rem 0 0.6rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.45rem; margin: 2.8rem 0 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--clr-border); }
+  h3 { font-size: 1.15rem; margin: 2rem 0 0.4rem; }
+  h4 { font-size: 1rem; margin: 1.5rem 0 0.3rem; color: var(--clr-muted); }
+
+  p  { margin: 0.6rem 0 1rem; }
+  a  { color: var(--clr-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  ul, ol { margin: 0.5rem 0 1rem 1.6rem; }
+  li { margin-bottom: 0.3rem; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--clr-code-bg);
+    padding: 0.12em 0.35em;
+    border-radius: 3px;
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: var(--clr-code-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    line-height: 1.55;
+    margin: 1rem 0 1.4rem;
+    white-space: pre;
+  }
+
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    background: var(--clr-accent-lt);
+    border-left: 3px solid var(--clr-accent);
+    padding: 0.8rem 1.1rem;
+    margin: 1rem 0 1.4rem;
+    border-radius: 0 4px 4px 0;
+    display: block;
+    overflow-x: auto;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--clr-border);
+    margin: 1rem 0 1.4rem;
+    padding: 0.5rem 1rem;
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+
+  /* ── Tables ───────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.6rem;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--clr-border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--clr-code-bg);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) { background: #fafafa; }
+
+  /* ── Header ───────────────────────────────────────────── */
+  .doc-header {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 2px solid var(--clr-text);
+    margin-bottom: 2rem;
+  }
+  .doc-header .logo { margin-bottom: 1rem; }
+  .doc-header h1 { font-size: 2rem; margin: 0.8rem 0 0.2rem; border: none; }
+  .doc-header .subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: var(--clr-muted);
+    margin: 0.2rem 0 0.8rem;
+  }
+  .doc-header .meta {
+    font-size: 0.82rem;
+    color: var(--clr-muted);
+    font-family: var(--font-sans);
+  }
+
+  /* ── TOC ──────────────────────────────────────────────── */
+  .toc {
+    background: #fafafa;
+    border: 1px solid var(--clr-border);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .toc h2 { font-size: 1.1rem; margin: 0 0 0.6rem; border: none; padding: 0; }
+  .toc ol { margin: 0 0 0 1.2rem; }
+  .toc li { margin-bottom: 0.2rem; font-size: 0.9rem; font-family: var(--font-sans); }
+  .toc ol ol { margin-top: 0.15rem; margin-bottom: 0.3rem; }
+
+  /* ── Status badges ────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15em 0.5em;
+    border-radius: 3px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-green  { background: #e8f5e9; color: var(--clr-green); }
+  .badge-yellow { background: #fff8e1; color: #e65100; }
+  .badge-red    { background: #ffebee; color: var(--clr-red); }
+  .badge-gray   { background: #f5f5f5; color: var(--clr-gray); }
+
+  /* ── Section numbering via CSS counters ───────────────── */
+  body { counter-reset: h2counter; }
+  h2.numbered { counter-increment: h2counter; counter-reset: h3counter; }
+  h2.numbered::before { content: counter(h2counter) ". "; }
+  h3.numbered { counter-increment: h3counter; counter-reset: h4counter; }
+  h3.numbered::before { content: counter(h2counter) "." counter(h3counter) " "; }
+  h4.numbered { counter-increment: h4counter; }
+  h4.numbered::before { content: counter(h2counter) "." counter(h3counter) "." counter(h4counter) " "; }
+
+  /* ── Decision tree / diagram boxes ────────────────────── */
+  .diagram {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    background: var(--clr-code-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.4rem;
+    white-space: pre;
+  }
+
+  /* ── Print ────────────────────────────────────────────── */
+  @media print {
+    body { font-size: 11pt; padding: 0; max-width: 100%; }
+    .toc { break-after: page; }
+    h2 { break-before: page; }
+    pre, .diagram, table { break-inside: avoid; }
+    a { color: var(--clr-text); }
+    a[href]::after { content: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     HEADER
+     ════════════════════════════════════════════════════════ -->
+<header class="doc-header">
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" role="img" aria-label="Axon Metrics logo">
+      <defs>
+        <linearGradient id="axgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c5f8a"/>
+          <stop offset="100%" stop-color="#1a3d5c"/>
+        </linearGradient>
+      </defs>
+      <!-- Stylised "A" mark -->
+      <g fill="url(#axgrad)">
+        <polygon points="18,40 30,6 42,40 36,40 30,18 24,40"/>
+        <rect x="22" y="28" width="16" height="3.5" rx="1"/>
+        <!-- Signal pulse lines -->
+        <path d="M6,24 Q12,10 18,24" fill="none" stroke="#2c5f8a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42,24 Q48,38 54,24" fill="none" stroke="#2c5f8a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="6" cy="24" r="2" fill="#2c5f8a"/>
+        <circle cx="54" cy="24" r="2" fill="#2c5f8a"/>
+      </g>
+      <!-- Wordmark -->
+      <text x="64" y="26" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#1a1a1a" letter-spacing="-0.5">Axon</text>
+      <text x="64" y="42" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#555555" letter-spacing="1.2">METRICS</text>
+    </svg>
+  </div>
+  <h1>PlatformWatch</h1>
+  <p class="subtitle">Platform Health &amp; User Journey Monitoring</p>
+  <p class="subtitle" style="font-size:0.92rem;">Technical Documentation</p>
+  <p class="meta">Version 1.0 &middot; March 2026 &middot; Axon Metrics</p>
+</header>
+
+<!-- ════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+     ════════════════════════════════════════════════════════ -->
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">Introduction</a>
+      <ol>
+        <li><a href="#s1-1">Overview</a></li>
+        <li><a href="#s1-2">Problem Statement</a></li>
+        <li><a href="#s1-3">Intended Audience</a></li>
+        <li><a href="#s1-4">Document Scope</a></li>
+      </ol>
+    </li>
+    <li><a href="#s2">Data Architecture</a>
+      <ol>
+        <li><a href="#s2-1">Data Model Overview</a></li>
+        <li><a href="#s2-2">Entity-Relationship Diagram</a></li>
+        <li><a href="#s2-3">Schema Definitions</a></li>
+        <li><a href="#s2-4">Data Ingestion &amp; Storage Strategy</a></li>
+        <li><a href="#s2-5">Caching Layer</a></li>
+      </ol>
+    </li>
+    <li><a href="#s3">Analytical Foundations</a>
+      <ol>
+        <li><a href="#s3-1">KPI Taxonomy</a></li>
+        <li><a href="#s3-2">Statistical Anomaly Detection</a></li>
+        <li><a href="#s3-3">Investigation Framework</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">User Journey Analysis</a>
+      <ol>
+        <li><a href="#s4-1">Event Taxonomy</a></li>
+        <li><a href="#s4-2">Funnel Definition Framework</a></li>
+        <li><a href="#s4-3">Pre-defined Funnels</a></li>
+        <li><a href="#s4-4">Journey Tree Algorithm</a></li>
+        <li><a href="#s4-5">Suspicious Pattern Detection</a></li>
+        <li><a href="#s4-6">Discover People</a></li>
+      </ol>
+    </li>
+    <li><a href="#s5">System Architecture</a>
+      <ol>
+        <li><a href="#s5-1">Application Structure</a></li>
+        <li><a href="#s5-2">Request Lifecycle</a></li>
+        <li><a href="#s5-3">Template Architecture</a></li>
+        <li><a href="#s5-4">Data Layer Abstraction</a></li>
+        <li><a href="#s5-5">Caching</a></li>
+        <li><a href="#s5-6">Authentication</a></li>
+      </ol>
+    </li>
+    <li><a href="#s6">Deployment &amp; Operations</a>
+      <ol>
+        <li><a href="#s6-1">Docker Configuration</a></li>
+        <li><a href="#s6-2">Environment Variables</a></li>
+        <li><a href="#s6-3">Scaling Path</a></li>
+        <li><a href="#s6-4">Self-monitoring</a></li>
+      </ol>
+    </li>
+    <li><a href="#appendix-a">Appendix A: Complete KPI Reference</a></li>
+    <li><a href="#appendix-b">Appendix B: Event Type Reference</a></li>
+  </ol>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════════
+     1. INTRODUCTION
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s1">Introduction</h2>
+
+<h3 class="numbered" id="s1-1">Overview</h3>
+<p>
+  PlatformWatch is a monitoring application that measures the ongoing health of a software platform by tracking
+  16 key performance indicators across user acquisition, engagement, conversion, and retention. It ingests
+  behavioural event data, computes daily statistical baselines, detects anomalies using configurable
+  threshold methods, and surfaces investigation paths when metrics deviate from expected ranges.
+  Alongside platform-level health scoring, it provides user journey analysis&mdash;funnel tracking,
+  path exploration, and suspicious pattern detection&mdash;giving teams a continuous, evidence-based view
+  of how users move through their product.
+</p>
+
+<h3 class="numbered" id="s1-2">Problem Statement</h3>
+<p>
+  Most platform teams rely on aggregate dashboards that show current counts&mdash;daily active users,
+  page views, conversion totals&mdash;without context about whether those numbers are
+  <em>expected</em>. A product manager looking at "4,200 daily active users" cannot determine whether
+  that figure represents normal operation, a seasonal dip, or the early signal of a
+  retention problem without manually comparing it to historical baselines, accounting for day-of-week
+  effects, and assessing statistical significance.
+</p>
+<p>
+  This gap between raw metrics and actionable interpretation creates several problems:
+</p>
+<ul>
+  <li>Anomalies are detected late, often only after they become visible in revenue or churn numbers.</li>
+  <li>Investigation is ad-hoc&mdash;teams run one-off queries without a systematic framework for root-cause analysis.</li>
+  <li>User journey breakdowns (where users drop off, which paths correlate with conversion) require custom analytical work for each question.</li>
+  <li>There is no single view that combines metric health, journey analysis, and investigative tools.</li>
+</ul>
+<p>
+  PlatformWatch addresses these problems by automating baseline computation, anomaly classification,
+  and investigation scaffolding within a single application.
+</p>
+
+<h3 class="numbered" id="s1-3">Intended Audience</h3>
+<p>This documentation is written for three primary audiences:</p>
+<ul>
+  <li><strong>Product teams</strong> &mdash; who need to understand what each indicator measures, how health status is determined, and how to interpret investigation results.</li>
+  <li><strong>Operations teams</strong> &mdash; who deploy, configure, and maintain the application in production environments.</li>
+  <li><strong>Growth engineers</strong> &mdash; who extend the system with new indicators, funnels, or detection rules and need to understand the underlying data model and algorithms.</li>
+</ul>
+
+<h3 class="numbered" id="s1-4">Document Scope</h3>
+<p>
+  This document covers PlatformWatch's data architecture, analytical methods, user journey algorithms,
+  system design, and deployment procedures. It does not cover the specifics of any one customer's
+  data pipeline or infrastructure. Where the system is configurable (e.g., anomaly thresholds, funnel
+  definitions), default values are documented alongside the mechanism for customisation.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     2. DATA ARCHITECTURE
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s2">Data Architecture</h2>
+
+<h3 class="numbered" id="s2-1">Data Model Overview</h3>
+<p>
+  PlatformWatch operates on four primary tables. The table below summarises each entity and its
+  approximate scale in a representative deployment:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Table</th><th>Description</th><th>Approx. Row Count</th><th>Growth Pattern</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>users</code></td><td>Registered platform users with demographic and lifecycle attributes</td><td>15,000</td><td>Additive (new registrations)</td></tr>
+    <tr><td><code>events</code></td><td>Individual behavioural events with timestamps and session context</td><td>500,000</td><td>High-velocity append</td></tr>
+    <tr><td><code>sessions</code></td><td>Aggregated session records with start/end times and event counts</td><td>80,000</td><td>Derived from events</td></tr>
+    <tr><td><code>daily_metrics</code></td><td>Pre-aggregated daily platform-level summaries</td><td>365</td><td>One row per day</td></tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s2-2">Entity-Relationship Diagram</h3>
+<pre>
+┌──────────────────┐         ┌──────────────────────────┐
+│      users       │         │         events           │
+├──────────────────┤         ├──────────────────────────┤
+│ PK  user_id      │────┐    │ PK  event_id             │
+│     full_name    │    │    │ FK  user_id    ──────────│───┐
+│     email        │    │    │     event_name            │   │
+│     created_at   │    │    │     timestamp             │   │
+│     email_verified│   │    │ FK  session_id  ─────────│─┐ │
+│     profile_completed│ │   └──────────────────────────┘ │ │
+│     account_verified │ │                                 │ │
+│     platform     │    │    ┌──────────────────────────┐ │ │
+│     acquisition_source││   │       sessions           │ │ │
+│     region       │    │    ├──────────────────────────┤ │ │
+│     state        │    │    │ PK  session_id  ◄────────│─┘ │
+└──────────────────┘    │    │ FK  user_id     ◄────────│───┘
+                        │    │     start_time           │
+                        └────│     end_time             │
+                             │     event_count          │
+                             │     platform             │
+                             └──────────────────────────┘
+
+┌──────────────────────────┐
+│     daily_metrics        │   (no FK relationships;
+├──────────────────────────┤    pre-aggregated summary)
+│ PK  date                 │
+│     daily_active_users   │
+│     total_events         │
+│     new_signups          │
+│     product_clicks       │
+│     checkouts            │
+│     searches             │
+│     campaign_views       │
+│     sessions_count       │
+└──────────────────────────┘
+</pre>
+
+<h3 class="numbered" id="s2-3">Schema Definitions</h3>
+
+<h4 class="numbered">users</h4>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>user_id</code></td><td>INTEGER (PK)</td><td>Unique identifier for each user, auto-incremented.</td></tr>
+    <tr><td><code>full_name</code></td><td>TEXT</td><td>User's display name as entered at registration.</td></tr>
+    <tr><td><code>email</code></td><td>TEXT</td><td>Email address; used as the primary contact and login identifier.</td></tr>
+    <tr><td><code>created_at</code></td><td>DATETIME</td><td>Timestamp of account creation (UTC).</td></tr>
+    <tr><td><code>email_verified</code></td><td>BOOLEAN</td><td>Whether the user has confirmed their email address.</td></tr>
+    <tr><td><code>profile_completed</code></td><td>BOOLEAN</td><td>Whether the user has filled in all required profile fields.</td></tr>
+    <tr><td><code>account_verified</code></td><td>BOOLEAN</td><td>Whether the account has passed identity or team verification.</td></tr>
+    <tr><td><code>platform</code></td><td>TEXT</td><td>Primary platform the user registered from (e.g., <code>web</code>, <code>ios</code>, <code>android</code>).</td></tr>
+    <tr><td><code>acquisition_source</code></td><td>TEXT</td><td>Marketing channel or referral source (e.g., <code>organic</code>, <code>paid_search</code>, <code>referral</code>).</td></tr>
+    <tr><td><code>region</code></td><td>TEXT</td><td>Geographic region of the user (e.g., <code>North America</code>, <code>Europe</code>).</td></tr>
+    <tr><td><code>state</code></td><td>TEXT</td><td>Account lifecycle state (e.g., <code>active</code>, <code>churned</code>, <code>dormant</code>).</td></tr>
+  </tbody>
+</table>
+
+<h4 class="numbered">events</h4>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>event_id</code></td><td>INTEGER (PK)</td><td>Unique identifier for each event.</td></tr>
+    <tr><td><code>user_id</code></td><td>INTEGER (FK)</td><td>References <code>users.user_id</code>. The user who triggered the event.</td></tr>
+    <tr><td><code>event_name</code></td><td>TEXT</td><td>One of 18 defined event types (see <a href="#appendix-b">Appendix B</a>).</td></tr>
+    <tr><td><code>timestamp</code></td><td>DATETIME</td><td>When the event occurred (UTC).</td></tr>
+    <tr><td><code>session_id</code></td><td>INTEGER (FK)</td><td>References <code>sessions.session_id</code>. Groups events into sessions.</td></tr>
+  </tbody>
+</table>
+
+<h4 class="numbered">sessions</h4>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>INTEGER (PK)</td><td>Unique session identifier.</td></tr>
+    <tr><td><code>user_id</code></td><td>INTEGER (FK)</td><td>References <code>users.user_id</code>.</td></tr>
+    <tr><td><code>start_time</code></td><td>DATETIME</td><td>Timestamp of the first event in the session.</td></tr>
+    <tr><td><code>end_time</code></td><td>DATETIME</td><td>Timestamp of the last event in the session.</td></tr>
+    <tr><td><code>event_count</code></td><td>INTEGER</td><td>Total number of events recorded during this session.</td></tr>
+    <tr><td><code>platform</code></td><td>TEXT</td><td>Platform from which the session was initiated.</td></tr>
+  </tbody>
+</table>
+
+<h4 class="numbered">daily_metrics</h4>
+<table>
+  <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>date</code></td><td>DATE (PK)</td><td>Calendar date for the aggregation period.</td></tr>
+    <tr><td><code>daily_active_users</code></td><td>INTEGER</td><td>Count of distinct users who triggered at least one event on this date.</td></tr>
+    <tr><td><code>total_events</code></td><td>INTEGER</td><td>Total events recorded across all users.</td></tr>
+    <tr><td><code>new_signups</code></td><td>INTEGER</td><td>Users whose <code>created_at</code> falls on this date.</td></tr>
+    <tr><td><code>product_clicks</code></td><td>INTEGER</td><td>Count of <code>product_click</code> events.</td></tr>
+    <tr><td><code>checkouts</code></td><td>INTEGER</td><td>Count of <code>checkout</code> events.</td></tr>
+    <tr><td><code>searches</code></td><td>INTEGER</td><td>Count of <code>search</code> events.</td></tr>
+    <tr><td><code>campaign_views</code></td><td>INTEGER</td><td>Count of <code>campaign_view</code> events.</td></tr>
+    <tr><td><code>sessions_count</code></td><td>INTEGER</td><td>Total sessions initiated on this date.</td></tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s2-4">Data Ingestion &amp; Storage Strategy</h3>
+<p>
+  PlatformWatch uses SQLite as its default storage engine. SQLite was selected for its zero-configuration
+  deployment, transactional integrity, and suitability for single-node read-heavy workloads. The database
+  file is self-contained, which simplifies backup and environment replication.
+</p>
+<p>
+  The data layer is abstracted through <code>data_layer.py</code>, which wraps all SQL queries behind
+  Python functions. This abstraction makes the storage engine interchangeable: migrating to PostgreSQL
+  requires replacing the connection manager and adjusting dialect-specific SQL (e.g., date functions,
+  string concatenation). No application logic outside the data layer references SQLite directly.
+</p>
+<p>
+  Data ingestion follows an append-only pattern for <code>events</code> and <code>sessions</code>.
+  The <code>daily_metrics</code> table is populated through nightly aggregation queries that scan
+  the events table for the previous day. User records are upserted on registration and profile updates.
+</p>
+
+<h3 class="numbered" id="s2-5">Caching Layer</h3>
+<p>
+  Frequently accessed query results are cached as Parquet files on disk. Parquet was chosen for its
+  columnar compression (typically 5&ndash;10x smaller than equivalent CSV) and fast read performance
+  via the PyArrow library.
+</p>
+<p>
+  Each cache entry is keyed by query signature and stored with a configurable time-to-live (TTL).
+  On cache hit, the Parquet file is read directly into a Pandas DataFrame, bypassing the database entirely.
+  On cache miss or TTL expiration, the query executes against SQLite and the result is written to Parquet
+  before being returned. This mechanism is transparent to calling code&mdash;the data layer handles
+  cache reads and writes internally.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     3. ANALYTICAL FOUNDATIONS
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s3">Analytical Foundations</h2>
+
+<h3 class="numbered" id="s3-1">KPI Taxonomy</h3>
+<p>
+  PlatformWatch tracks 16 key performance indicators organised into three categories. Each category
+  captures a distinct dimension of platform health.
+</p>
+
+<h4 class="numbered">Funnel Metrics (8 indicators)</h4>
+<p>
+  Funnel metrics measure conversion rates at defined steps in the user lifecycle. Each indicator
+  represents the proportion of users who complete a specific action relative to those eligible to
+  do so. Together, they map the acquisition-to-value pipeline and identify where users disengage.
+</p>
+<table>
+  <thead><tr><th>Indicator</th><th>What It Measures</th><th>Why It Matters</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>new_user_activation</code></td>
+      <td>Percentage of newly registered users who complete at least one meaningful action within their first session.</td>
+      <td>Low activation signals onboarding friction. Users who do not activate within the first session rarely return.</td>
+    </tr>
+    <tr>
+      <td><code>email_verification</code></td>
+      <td>Percentage of registered users who have verified their email address.</td>
+      <td>Unverified users cannot receive transactional emails, limiting re-engagement and password recovery.</td>
+    </tr>
+    <tr>
+      <td><code>account_verification</code></td>
+      <td>Percentage of registered users who have completed full account verification.</td>
+      <td>Verification gates access to certain features. Low rates may indicate a burdensome verification flow.</td>
+    </tr>
+    <tr>
+      <td><code>product_clickthrough</code></td>
+      <td>Ratio of product click events to total browsing events.</td>
+      <td>Indicates whether product listings are compelling enough to drive exploration beyond browsing.</td>
+    </tr>
+    <tr>
+      <td><code>conversion_rate</code></td>
+      <td>Ratio of checkout events to product click events.</td>
+      <td>The primary commercial metric. Measures the effectiveness of the path from interest to purchase.</td>
+    </tr>
+    <tr>
+      <td><code>search_effectiveness</code></td>
+      <td>Ratio of product clicks that follow a search event to total search events.</td>
+      <td>Low effectiveness suggests that search results are not relevant or that the search interface is confusing.</td>
+    </tr>
+    <tr>
+      <td><code>campaign_engagement</code></td>
+      <td>Ratio of campaign click events to campaign view events.</td>
+      <td>Measures whether marketing campaigns generate sufficient interest to drive interaction.</td>
+    </tr>
+    <tr>
+      <td><code>survey_completion</code></td>
+      <td>Ratio of survey submit events to survey view events.</td>
+      <td>Low completion rates suggest survey fatigue or poor survey design.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 class="numbered">Volume Metrics (4 indicators)</h4>
+<p>
+  Volume metrics measure absolute counts of platform activity. They provide a pulse check on
+  overall engagement levels, independent of conversion efficiency.
+</p>
+<table>
+  <thead><tr><th>Indicator</th><th>What It Measures</th><th>Why It Matters</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>daily_users</code></td>
+      <td>Count of distinct users active on a given day.</td>
+      <td>The most fundamental engagement metric. Sustained declines indicate user attrition.</td>
+    </tr>
+    <tr>
+      <td><code>platform_activity</code></td>
+      <td>Total events recorded per day across all users.</td>
+      <td>Captures overall engagement intensity. A drop may indicate feature outages or reduced content freshness.</td>
+    </tr>
+    <tr>
+      <td><code>new_signups</code></td>
+      <td>Count of new user registrations per day.</td>
+      <td>Tracks acquisition pipeline health. Changes correlate with marketing spend and organic growth.</td>
+    </tr>
+    <tr>
+      <td><code>user_sessions</code></td>
+      <td>Total sessions initiated per day.</td>
+      <td>Sessions per user indicates habitual usage. A decline in total sessions without a decline in users suggests shorter visits.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 class="numbered">Retention Metrics (4 indicators)</h4>
+<p>
+  Retention metrics measure the depth and sustainability of user engagement over time. They answer
+  not just <em>whether</em> users return, but <em>how deeply</em> they engage when they do.
+</p>
+<table>
+  <thead><tr><th>Indicator</th><th>What It Measures</th><th>Why It Matters</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>user_retention</code></td>
+      <td>Percentage of users active in the prior period who remain active in the current period.</td>
+      <td>The canonical measure of product stickiness. Declining retention erodes every upstream metric over time.</td>
+    </tr>
+    <tr>
+      <td><code>engagement_depth</code></td>
+      <td>Average number of events per session.</td>
+      <td>Distinguishes between superficial visits (1&ndash;2 events) and substantive engagement (5+ events).</td>
+    </tr>
+    <tr>
+      <td><code>feature_usage</code></td>
+      <td>Count of distinct event types triggered per user per day.</td>
+      <td>Broad feature usage correlates with retention. Users who discover multiple features are less likely to churn.</td>
+    </tr>
+    <tr>
+      <td><code>platform_vitality</code></td>
+      <td>Composite score combining daily active users, session count, and event volume (normalised).</td>
+      <td>Provides a single summary of overall platform health, useful for executive reporting.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s3-2">Statistical Anomaly Detection</h3>
+<p>
+  PlatformWatch classifies each indicator's current value as <span class="badge badge-green">Green</span>,
+  <span class="badge badge-yellow">Yellow</span>, <span class="badge badge-red">Red</span>, or
+  <span class="badge badge-gray">Gray</span> based on its deviation from a historical baseline. Two
+  detection methods are available: <strong>Simple</strong> and <strong>Seasonal</strong>.
+</p>
+
+<h4 class="numbered">Simple Method</h4>
+<p>The simple method computes a baseline from a rolling lookback window of recent daily values.</p>
+<ol>
+  <li>Collect the last <em>n</em> daily values for the indicator (default: <em>n</em> = 30).</li>
+  <li>Compute the sample mean (&mu;) and sample standard deviation (&sigma;).</li>
+  <li>
+    Compute the deviation of the current value from the mean, expressed in standard deviations:
+    <span class="formula">deviation = |x<sub>current</sub> &minus; &mu;| / &sigma;</span>
+  </li>
+  <li>
+    Classify the status based on deviation magnitude:
+    <ul>
+      <li>deviation &le; 1&sigma; &rarr; <span class="badge badge-green">Green</span> &mdash; within normal range</li>
+      <li>deviation &le; 2&sigma; &rarr; <span class="badge badge-yellow">Yellow</span> &mdash; notable deviation, warrants attention</li>
+      <li>deviation &gt; 2&sigma; &rarr; <span class="badge badge-red">Red</span> &mdash; significant anomaly</li>
+    </ul>
+  </li>
+  <li>
+    Apply a t-test override: even if deviation exceeds the threshold, run a one-sample t-test
+    to determine whether the difference is statistically significant:
+    <span class="formula">t = (x&#772; &minus; &mu;<sub>0</sub>) / (s / &radic;n)</span>
+    where x&#772; is the sample mean, &mu;<sub>0</sub> is the current value treated as the hypothesised mean,
+    <em>s</em> is the sample standard deviation, and <em>n</em> is the sample size.
+    <br>If the resulting p-value &ge; &alpha; (0.05), the deviation is not statistically significant, and the
+    status is overridden to <span class="badge badge-green">Green</span>.
+  </li>
+</ol>
+
+<h4 class="numbered">Seasonal Method</h4>
+<p>
+  The seasonal method accounts for systematic day-of-week variation. Many platform metrics exhibit
+  predictable differences between weekdays and weekends&mdash;for example, a B2B product might see
+  40% lower activity on Saturdays, which is normal rather than anomalous.
+</p>
+<ol>
+  <li>From the lookback window, filter to only those historical values that fall on the <strong>same day of the week</strong> as the current date.</li>
+  <li>Compute &mu; and &sigma; from this filtered subset.</li>
+  <li>
+    Apply wider thresholds to account for smaller sample sizes:
+    <ul>
+      <li>deviation &le; 1.5&sigma; &rarr; <span class="badge badge-green">Green</span></li>
+      <li>deviation &le; 2.5&sigma; &rarr; <span class="badge badge-yellow">Yellow</span></li>
+      <li>deviation &gt; 2.5&sigma; &rarr; <span class="badge badge-red">Red</span></li>
+    </ul>
+  </li>
+  <li>Apply the same t-test override as the simple method.</li>
+</ol>
+<p>
+  <strong>Rationale for wider thresholds:</strong> The seasonal method typically operates on
+  approximately <em>n</em>/7 data points (e.g., ~4 Mondays in a 30-day window). With fewer samples,
+  the estimated &sigma; is less stable, so the thresholds are relaxed to reduce false positives.
+</p>
+
+<h4 class="numbered">Status Decision Tree</h4>
+<div class="diagram">
+              Current Value (x)
+                     │
+                     ▼
+           ┌─── n &lt; 5? ───┐
+           │ YES           │ NO
+           ▼               ▼
+      ┌─────────┐    ┌─── &sigma; = 0? ───┐
+      │  GRAY   │    │ YES              │ NO
+      └─────────┘    ▼                  ▼
+                ┌─────────┐     Compute deviation
+                │  GREEN  │     = |x - &mu;| / &sigma;
+                └─────────┘            │
+                                       ▼
+                              deviation &le; threshold<sub>green</sub>?
+                              ┌── YES ──┐── NO ──┐
+                              ▼                   ▼
+                         ┌─────────┐    deviation &le; threshold<sub>yellow</sub>?
+                         │  GREEN  │    ┌── YES ──┐── NO ──────┐
+                         └─────────┘    ▼                      ▼
+                                   ┌──────────┐     Compute t-test p-value
+                                   │  YELLOW  │            │
+                                   └──────────┘            ▼
+                                                   p-value &ge; 0.05?
+                                                   ┌── YES ──┐── NO ──┐
+                                                   ▼                   ▼
+                                              ┌─────────┐        ┌─────────┐
+                                              │  GREEN  │        │   RED   │
+                                              │(override)│       └─────────┘
+                                              └─────────┘
+</div>
+
+<h4 class="numbered">Why This Approach Over Machine Learning</h4>
+<p>
+  PlatformWatch deliberately uses classical statistical methods rather than machine learning models
+  for anomaly detection. The reasons are practical:
+</p>
+<ul>
+  <li><strong>Interpretability.</strong> Every status decision can be traced to a specific mean, standard deviation, deviation value, and p-value. There is no opaque model to audit.</li>
+  <li><strong>Auditability.</strong> When a metric is flagged red, the investigation framework can show the exact historical values, computed baseline, and threshold that triggered the classification.</li>
+  <li><strong>Minimal training data.</strong> The method requires as few as 5 historical data points to produce a status. ML models typically require hundreds or thousands of labelled examples.</li>
+  <li><strong>No black-box behaviour.</strong> Stakeholders can understand and question the thresholds. Adjusting a threshold from 2&sigma; to 2.5&sigma; has a clear, predictable effect.</li>
+  <li><strong>Operational simplicity.</strong> There are no model training pipelines, no hyperparameter tuning, and no retraining schedules to maintain.</li>
+</ul>
+
+<h3 class="numbered" id="s3-3">Investigation Framework</h3>
+<p>
+  When an indicator is classified as <span class="badge badge-yellow">Yellow</span> or
+  <span class="badge badge-red">Red</span>, PlatformWatch provides an investigation framework
+  to help teams diagnose the cause. Each indicator has 2&ndash;4 pre-defined investigation causes,
+  each structured as follows:
+</p>
+
+<table>
+  <thead><tr><th>Field</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Name</strong></td><td>Short identifier for the potential cause (e.g., "email_delivery_failure").</td></tr>
+    <tr><td><strong>Base Probability</strong></td><td>A prior estimate (0.0&ndash;1.0) of how likely this cause is, based on historical frequency.</td></tr>
+    <tr><td><strong>Description</strong></td><td>Plain-English explanation of what this cause means and how it manifests.</td></tr>
+    <tr><td><strong>Test SQL</strong></td><td>A diagnostic query that gathers evidence for or against this cause.</td></tr>
+  </tbody>
+</table>
+
+<p>
+  <strong>Deep analysis</strong> executes each cause's test SQL against the database and returns the
+  results alongside the base probability. The investigation interface presents causes ranked by
+  probability, allowing teams to start with the most likely explanation and work through alternatives
+  systematically.
+</p>
+<p>
+  This approach replaces ad-hoc investigation with a repeatable, query-driven process. Each investigation
+  cause is a hypothesis; each test SQL is the evidence. Over time, teams can refine base probabilities
+  and add new causes based on operational experience.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     4. USER JOURNEY ANALYSIS
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s4">User Journey Analysis</h2>
+
+<h3 class="numbered" id="s4-1">Event Taxonomy</h3>
+<p>
+  PlatformWatch defines 18 event types organised into 6 categories. Each event type represents a
+  discrete user action recorded with a timestamp and session context. The full reference is in
+  <a href="#appendix-b">Appendix B</a>; the categories are summarised below:
+</p>
+
+<table>
+  <thead><tr><th>Category</th><th>Events</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Access</strong></td><td><code>login</code>, <code>logout</code>, <code>signup</code></td><td>Authentication and registration actions.</td></tr>
+    <tr><td><strong>Browsing</strong></td><td><code>page_view</code>, <code>scroll</code>, <code>click</code></td><td>General navigation and content consumption.</td></tr>
+    <tr><td><strong>Products</strong></td><td><code>product_click</code>, <code>add_to_cart</code>, <code>checkout</code></td><td>Commerce-related interactions.</td></tr>
+    <tr><td><strong>Search</strong></td><td><code>search</code>, <code>filter</code>, <code>sort</code></td><td>Discovery and refinement actions.</td></tr>
+    <tr><td><strong>Profile</strong></td><td><code>profile_update</code>, <code>settings_change</code>, <code>share</code></td><td>Account management and social actions.</td></tr>
+    <tr><td><strong>Campaigns</strong></td><td><code>campaign_view</code>, <code>campaign_click</code>, <code>survey_submit</code></td><td>Marketing and feedback interactions.</td></tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s4-2">Funnel Definition Framework</h3>
+<p>
+  A funnel is defined as an ordered sequence of event types that represent a desired user path. The
+  analysis computes how many users completed each successive step, producing a step-by-step
+  conversion breakdown.
+</p>
+<p>
+  The sequential join logic works as follows: for each user, events are ordered by timestamp. A user
+  is counted at step <em>k</em> if they performed the event for step <em>k</em> <strong>after</strong>
+  performing the event for step <em>k&minus;1</em>. Events need not be immediately adjacent&mdash;other
+  events may occur between funnel steps&mdash;but the temporal ordering must be preserved.
+</p>
+
+<h3 class="numbered" id="s4-3">Pre-defined Funnels</h3>
+
+<table>
+  <thead><tr><th>Funnel</th><th>Steps</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Onboarding</strong></td>
+      <td><code>signup</code> &rarr; <code>login</code> &rarr; <code>profile_update</code> &rarr; <code>page_view</code></td>
+      <td>Measures how many new users complete the initial setup and begin exploring the platform.</td>
+    </tr>
+    <tr>
+      <td><strong>Product Discovery</strong></td>
+      <td><code>search</code> &rarr; <code>product_click</code> &rarr; <code>add_to_cart</code> &rarr; <code>checkout</code></td>
+      <td>Tracks the path from search to purchase, identifying where commercial intent is lost.</td>
+    </tr>
+    <tr>
+      <td><strong>Engagement Loop</strong></td>
+      <td><code>login</code> &rarr; <code>page_view</code> &rarr; <code>click</code> &rarr; <code>share</code></td>
+      <td>Measures whether sessions progress from passive browsing to active engagement and sharing.</td>
+    </tr>
+    <tr>
+      <td><strong>Campaign Pipeline</strong></td>
+      <td><code>campaign_view</code> &rarr; <code>campaign_click</code> &rarr; <code>product_click</code> &rarr; <code>checkout</code></td>
+      <td>Evaluates campaign effectiveness from impression to purchase.</td>
+    </tr>
+    <tr>
+      <td><strong>Sharing Funnel</strong></td>
+      <td><code>page_view</code> &rarr; <code>product_click</code> &rarr; <code>share</code></td>
+      <td>Measures organic amplification: how often product engagement leads to sharing.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s4-4">Journey Tree Algorithm</h3>
+<p>
+  The journey tree visualises the most common paths users take through the platform, constructed
+  algorithmically from raw event data:
+</p>
+
+<ol>
+  <li>
+    <strong>Window events.</strong> Select all events within the analysis period, partitioned by user.
+  </li>
+  <li>
+    <strong>Assign sequence numbers.</strong> Within each user's events, assign a sequence number
+    using <code>ROW_NUMBER()</code> ordered by timestamp:
+    <pre>ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY timestamp) AS seq</pre>
+  </li>
+  <li>
+    <strong>Build paths via self-join.</strong> Self-join the sequenced events on
+    <code>user_id</code> and <code>seq = seq + 1</code> to produce ordered pairs
+    (event<sub>n</sub>, event<sub>n+1</sub>).
+  </li>
+  <li>
+    <strong>Aggregate.</strong> Group by (event<sub>n</sub>, event<sub>n+1</sub>) and count distinct users
+    for each transition.
+  </li>
+  <li>
+    <strong>Build hierarchical tree.</strong> Convert the flat transition table into a nested tree
+    structure, where each node represents an event type and each edge is weighted by user count.
+    The tree is pruned to a configurable depth (default: 4 levels) and minimum user threshold to
+    keep the visualisation readable.
+  </li>
+</ol>
+
+<h3 class="numbered" id="s4-5">Suspicious Pattern Detection</h3>
+<p>
+  PlatformWatch applies 5 heuristic rules to identify user behaviour that may warrant investigation:
+</p>
+
+<table>
+  <thead><tr><th>Rule</th><th>Definition</th><th>Possible Interpretation</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Rapid-fire</strong></td>
+      <td>More than <em>N</em> events within a short time window (e.g., 20 events in 60 seconds).</td>
+      <td>Automated scripting, bot activity, or UI malfunction causing duplicate submissions.</td>
+    </tr>
+    <tr>
+      <td><strong>Bounce</strong></td>
+      <td>Sessions with only one event (single page view or login followed by immediate departure).</td>
+      <td>Misaligned user expectations, broken landing pages, or accidental navigation.</td>
+    </tr>
+    <tr>
+      <td><strong>Purchase without browse</strong></td>
+      <td>A <code>checkout</code> event with no preceding <code>product_click</code> or <code>search</code> in the same session.</td>
+      <td>Direct link exploitation, bookmark-based re-purchase, or data integrity issue.</td>
+    </tr>
+    <tr>
+      <td><strong>Excessive login</strong></td>
+      <td>More than <em>N</em> login events per user per day (e.g., &gt;10).</td>
+      <td>Credential issues, session expiration problems, or account sharing.</td>
+    </tr>
+    <tr>
+      <td><strong>No registration</strong></td>
+      <td>Events from users who have no corresponding <code>signup</code> event in the system.</td>
+      <td>Data pipeline issues, test accounts, or legacy users predating event tracking.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s4-6">Discover People</h3>
+<p>
+  The Discover People feature allows teams to select a specific event path (e.g., users who
+  performed <code>search</code> &rarr; <code>product_click</code> &rarr; <code>checkout</code>) and
+  view a demographic breakdown of the users who followed that path. The breakdown includes
+  distributions across:
+</p>
+<ul>
+  <li>Platform (<code>web</code>, <code>ios</code>, <code>android</code>)</li>
+  <li>Acquisition source</li>
+  <li>Region</li>
+  <li>Account state</li>
+  <li>Verification status (email, account)</li>
+</ul>
+<p>
+  This feature connects behavioural data (what users <em>did</em>) with demographic data
+  (who those users <em>are</em>), enabling teams to identify whether specific user segments
+  are over- or under-represented in particular paths.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     5. SYSTEM ARCHITECTURE
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s5">System Architecture</h2>
+
+<h3 class="numbered" id="s5-1">Application Structure</h3>
+<p>
+  PlatformWatch is a Flask application organised using the Blueprint pattern. Two primary blueprints
+  partition the application's routes:
+</p>
+<ul>
+  <li><strong><code>health</code></strong> &mdash; Routes for platform health indicators, anomaly detection, and investigation tools.</li>
+  <li><strong><code>monitor</code></strong> &mdash; Routes for user journey analysis, funnel tracking, journey trees, and suspicious pattern detection.</li>
+</ul>
+<p>
+  This separation allows each domain to maintain its own route definitions, templates, and static
+  assets while sharing common infrastructure (data layer, authentication, base templates).
+</p>
+
+<h3 class="numbered" id="s5-2">Request Lifecycle</h3>
+<pre>
+HTTP Request
+    │
+    ▼
+Flask Router  ──────────►  Blueprint Route Handler
+                                    │
+                                    ▼
+                            Data Layer (data_layer.py)
+                            ┌───────┴───────┐
+                            │  Cache check   │
+                            │  (Parquet TTL) │
+                            └───────┬───────┘
+                              HIT?  │
+                         ┌─── YES ──┤── NO ──┐
+                         ▼          │        ▼
+                   Read Parquet     │   SQLite Query
+                         │         │        │
+                         │         │   Write Parquet
+                         │         │        │
+                         └────┬────┘────────┘
+                              ▼
+                    Computation Layer
+                    (anomaly detection,
+                     funnel analysis, etc.)
+                              │
+                              ▼
+                    JSON Response  ──or──  HTML Template
+                              │
+                              ▼
+                    Client (Chart.js rendering)
+</pre>
+
+<h3 class="numbered" id="s5-3">Template Architecture</h3>
+<p>
+  The front end uses Jinja2 templates with a hierarchical inheritance structure:
+</p>
+<ul>
+  <li><code>base.html</code> &mdash; defines the HTML skeleton, navigation, CSS includes, and JavaScript setup.</li>
+  <li>Page templates (e.g., <code>health_dashboard.html</code>, <code>journey_explorer.html</code>) extend <code>base.html</code> and define page-specific content blocks.</li>
+</ul>
+<p>
+  Data is loaded asynchronously. Page templates contain JavaScript that issues <code>fetch()</code>
+  requests to API endpoints on page load. The returned JSON is rendered using Chart.js for
+  visualisations and DOM manipulation for tables and status indicators. This pattern keeps initial
+  page loads fast and allows partial data refreshes without full page reloads.
+</p>
+
+<h3 class="numbered" id="s5-4">Data Layer Abstraction</h3>
+<p>
+  All database access is mediated through <code>data_layer.py</code>, which exposes functions
+  such as <code>get_daily_metrics()</code>, <code>get_user_events()</code>, and
+  <code>compute_indicator_value()</code>. No SQL appears outside this module. This provides:
+</p>
+<ul>
+  <li>A single location to optimise queries.</li>
+  <li>A clear boundary for caching logic.</li>
+  <li>An interchangeable storage backend (SQLite today, PostgreSQL or another engine in the future).</li>
+</ul>
+
+<h3 class="numbered" id="s5-5">Caching</h3>
+<p>
+  As described in <a href="#s2-5">Section 2.5</a>, the caching layer stores query results as Parquet
+  files. Cache keys are derived from the query signature (function name plus parameters). TTL is
+  configurable per query type, with sensible defaults:
+</p>
+<ul>
+  <li>Daily metrics: 1 hour TTL (data changes once per day, but near-real-time freshness is useful).</li>
+  <li>Historical baselines: 6 hour TTL (historical data is immutable; recalculation captures new data).</li>
+  <li>Journey analysis: 30 minute TTL (interactive exploration benefits from fresher data).</li>
+</ul>
+
+<h3 class="numbered" id="s5-6">Authentication</h3>
+<p>
+  PlatformWatch uses an auto-login guest pattern for its monitoring interface. On first access,
+  a guest session is created automatically, providing immediate access to dashboards without
+  requiring credentials. This design reflects the application's role as an internal monitoring tool
+  rather than a user-facing product.
+</p>
+<p>
+  For production deployments with access control requirements, the authentication layer can be
+  replaced with an organisation's existing identity provider (e.g., OAuth2, SAML) by modifying
+  the Flask session middleware.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     6. DEPLOYMENT & OPERATIONS
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="s6">Deployment &amp; Operations</h2>
+
+<h3 class="numbered" id="s6-1">Docker Configuration</h3>
+<p>
+  PlatformWatch ships as a Docker image based on <code>python:3.12-slim</code>. The container
+  runs the application via Gunicorn with a single worker process by default.
+</p>
+<pre>
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "app:create_app()"]
+</pre>
+<p>
+  The single-worker default is deliberate: SQLite does not support concurrent write access, so
+  multiple workers could cause database lock contention. When migrating to PostgreSQL, the worker
+  count should be increased (see <a href="#s6-3">Section 6.3</a>).
+</p>
+
+<h3 class="numbered" id="s6-2">Environment Variables</h3>
+<table>
+  <thead><tr><th>Variable</th><th>Required</th><th>Default</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>FLASK_SECRET</code></td><td>Yes</td><td>&mdash;</td><td>Secret key for Flask session signing. Must be set in production.</td></tr>
+    <tr><td><code>FLASK_DEBUG</code></td><td>No</td><td><code>0</code></td><td>Set to <code>1</code> to enable debug mode. Must be <code>0</code> in production.</td></tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s6-3">Scaling Path</h3>
+<p>PlatformWatch is designed for incremental scaling as data volume and team size grow:</p>
+<table>
+  <thead><tr><th>Component</th><th>Current</th><th>Scaled</th><th>Migration Effort</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Database</td>
+      <td>SQLite (single file)</td>
+      <td>PostgreSQL</td>
+      <td>Moderate. Update connection manager in <code>data_layer.py</code>; adjust date functions and dialect-specific SQL. Schema is compatible.</td>
+    </tr>
+    <tr>
+      <td>Workers</td>
+      <td>1 Gunicorn worker</td>
+      <td>Multiple workers (2&ndash;4 per CPU)</td>
+      <td>Low. Change <code>--workers</code> flag. Requires PostgreSQL (or read-only SQLite with WAL mode).</td>
+    </tr>
+    <tr>
+      <td>Caching</td>
+      <td>Local Parquet files</td>
+      <td>Redis or shared filesystem</td>
+      <td>Moderate. Replace Parquet read/write with Redis get/set in the cache layer.</td>
+    </tr>
+    <tr>
+      <td>Authentication</td>
+      <td>Auto-login guest</td>
+      <td>OAuth2 / SAML</td>
+      <td>Moderate. Replace Flask session middleware with provider-specific integration.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="numbered" id="s6-4">Self-monitoring</h3>
+<p>
+  PlatformWatch exposes a <code>/api/health-check</code> endpoint that returns the application's
+  operational status. This endpoint verifies:
+</p>
+<ul>
+  <li>Database connectivity (executes a lightweight query).</li>
+  <li>Cache layer availability (checks Parquet directory writability).</li>
+  <li>Application uptime and version.</li>
+</ul>
+<p>
+  External monitoring tools (e.g., uptime checkers, container orchestrators) should poll this
+  endpoint to detect application-level failures independently of port-level health checks.
+</p>
+
+
+<!-- ════════════════════════════════════════════════════════
+     APPENDIX A
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="appendix-a">Appendix A: Complete KPI Reference</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Unit</th>
+      <th>Status Method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>new_user_activation</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Percentage of new users who complete a meaningful action in their first session.</td></tr>
+    <tr><td>2</td><td>email_verification</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Percentage of registered users with verified email addresses.</td></tr>
+    <tr><td>3</td><td>account_verification</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Percentage of registered users with fully verified accounts.</td></tr>
+    <tr><td>4</td><td>product_clickthrough</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Ratio of product click events to browsing events.</td></tr>
+    <tr><td>5</td><td>conversion_rate</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Ratio of checkout events to product click events.</td></tr>
+    <tr><td>6</td><td>search_effectiveness</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Ratio of post-search product clicks to total searches.</td></tr>
+    <tr><td>7</td><td>campaign_engagement</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Ratio of campaign clicks to campaign views.</td></tr>
+    <tr><td>8</td><td>survey_completion</td><td>Funnel</td><td>%</td><td>Simple / Seasonal</td><td>Ratio of survey submissions to survey views.</td></tr>
+    <tr><td>9</td><td>daily_users</td><td>Volume</td><td>count</td><td>Simple / Seasonal</td><td>Distinct active users per day.</td></tr>
+    <tr><td>10</td><td>platform_activity</td><td>Volume</td><td>count</td><td>Simple / Seasonal</td><td>Total events per day.</td></tr>
+    <tr><td>11</td><td>new_signups</td><td>Volume</td><td>count</td><td>Simple / Seasonal</td><td>New user registrations per day.</td></tr>
+    <tr><td>12</td><td>user_sessions</td><td>Volume</td><td>count</td><td>Simple / Seasonal</td><td>Total sessions per day.</td></tr>
+    <tr><td>13</td><td>user_retention</td><td>Retention</td><td>%</td><td>Simple / Seasonal</td><td>Returning active users as percentage of prior-period active users.</td></tr>
+    <tr><td>14</td><td>engagement_depth</td><td>Retention</td><td>avg</td><td>Simple / Seasonal</td><td>Average events per session.</td></tr>
+    <tr><td>15</td><td>feature_usage</td><td>Retention</td><td>avg</td><td>Simple / Seasonal</td><td>Distinct event types per user per day.</td></tr>
+    <tr><td>16</td><td>platform_vitality</td><td>Retention</td><td>score</td><td>Simple / Seasonal</td><td>Normalised composite of DAU, sessions, and event volume.</td></tr>
+  </tbody>
+</table>
+
+
+<!-- ════════════════════════════════════════════════════════
+     APPENDIX B
+     ════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="appendix-b">Appendix B: Event Type Reference</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Label</th>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>login</code></td><td>Login</td><td>Access</td><td>User authenticates and begins an active session.</td></tr>
+    <tr><td><code>logout</code></td><td>Logout</td><td>Access</td><td>User explicitly ends their session.</td></tr>
+    <tr><td><code>signup</code></td><td>Sign Up</td><td>Access</td><td>New user creates an account.</td></tr>
+    <tr><td><code>page_view</code></td><td>Page View</td><td>Browsing</td><td>User loads a page within the platform.</td></tr>
+    <tr><td><code>scroll</code></td><td>Scroll</td><td>Browsing</td><td>User scrolls within a page (recorded at threshold intervals).</td></tr>
+    <tr><td><code>click</code></td><td>Click</td><td>Browsing</td><td>User clicks a UI element not covered by a more specific event type.</td></tr>
+    <tr><td><code>product_click</code></td><td>Product Click</td><td>Products</td><td>User clicks on a product listing to view its detail page.</td></tr>
+    <tr><td><code>add_to_cart</code></td><td>Add to Cart</td><td>Products</td><td>User adds a product to their shopping cart.</td></tr>
+    <tr><td><code>checkout</code></td><td>Checkout</td><td>Products</td><td>User initiates the checkout/purchase process.</td></tr>
+    <tr><td><code>search</code></td><td>Search</td><td>Search</td><td>User submits a search query.</td></tr>
+    <tr><td><code>filter</code></td><td>Filter</td><td>Search</td><td>User applies a filter to narrow results.</td></tr>
+    <tr><td><code>sort</code></td><td>Sort</td><td>Search</td><td>User changes the sort order of a result set.</td></tr>
+    <tr><td><code>profile_update</code></td><td>Profile Update</td><td>Profile</td><td>User modifies their profile information.</td></tr>
+    <tr><td><code>settings_change</code></td><td>Settings Change</td><td>Profile</td><td>User updates account or notification settings.</td></tr>
+    <tr><td><code>share</code></td><td>Share</td><td>Profile</td><td>User shares content or a product via the platform's sharing mechanism.</td></tr>
+    <tr><td><code>campaign_view</code></td><td>Campaign View</td><td>Campaigns</td><td>User is shown a campaign or promotional unit.</td></tr>
+    <tr><td><code>campaign_click</code></td><td>Campaign Click</td><td>Campaigns</td><td>User clicks on a campaign or promotional unit.</td></tr>
+    <tr><td><code>survey_submit</code></td><td>Survey Submit</td><td>Campaigns</td><td>User completes and submits a survey or feedback form.</td></tr>
+  </tbody>
+</table>
+
+<hr style="margin-top: 3rem; border: none; border-top: 1px solid var(--clr-border);">
+<p style="text-align: center; font-size: 0.82rem; color: var(--clr-muted); font-family: var(--font-sans); margin-top: 1.5rem;">
+  PlatformWatch Technical Documentation &middot; Version 1.0 &middot; March 2026 &middot; Axon Metrics
+</p>
+
+</body>
+</html>

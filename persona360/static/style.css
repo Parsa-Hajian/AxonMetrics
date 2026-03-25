@@ -1,0 +1,256 @@
+/* ── Persona360 Design System ── */
+
+:root {
+    --indigo: #1A1A4E;
+    --indigo-light: #2d2d6e;
+    --amber: #F59E0B;
+    --amber-light: #FCD34D;
+    --amber-dark: #D97706;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f5f6fa;
+    color: #1a1a2e;
+}
+
+/* ── Navbar ── */
+.navbar-persona {
+    background: var(--indigo);
+    padding: .6rem 1rem;
+    box-shadow: 0 2px 8px rgba(26,26,78,.18);
+}
+.navbar-persona .navbar-brand {
+    color: #fff;
+    font-size: 1.15rem;
+}
+.navbar-persona .nav-link {
+    color: rgba(255,255,255,.85);
+    font-size: .9rem;
+    font-weight: 500;
+    padding: .4rem .8rem;
+    border-radius: 6px;
+    transition: all .15s;
+}
+.navbar-persona .nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.12);
+}
+.navbar-persona .navbar-toggler {
+    border-color: rgba(255,255,255,.3);
+}
+.navbar-persona .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ── Buttons ── */
+.btn-indigo {
+    background: var(--indigo);
+    color: #fff;
+    border: none;
+}
+.btn-indigo:hover {
+    background: var(--indigo-light);
+    color: #fff;
+}
+.btn-amber {
+    background: var(--amber);
+    color: #000;
+    border: none;
+    font-weight: 600;
+}
+.btn-amber:hover {
+    background: var(--amber-dark);
+    color: #fff;
+}
+.btn-xs {
+    padding: 2px 8px;
+    font-size: .75rem;
+}
+.bg-indigo {
+    background: var(--indigo) !important;
+}
+
+/* ── Hero ── */
+.hero-section {
+    background: linear-gradient(135deg, var(--indigo) 0%, #2d2d8e 50%, #3b3ba0 100%);
+    position: relative;
+}
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #f5f6fa);
+}
+
+/* ── Cards ── */
+.card-feature {
+    border-radius: 12px;
+    transition: transform .2s, box-shadow .2s;
+}
+.card-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(26,26,78,.12) !important;
+}
+.feature-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--indigo), #3b3b8e);
+    color: var(--amber);
+    font-size: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Steps ── */
+.step-number {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--indigo);
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Footer ── */
+.footer-persona {
+    border-top: 1px solid #e9ecef;
+}
+
+/* ── Filter Chips ── */
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--amber);
+    color: #000;
+    font-size: .78rem;
+    font-weight: 600;
+    margin: 2px;
+    transition: background .15s;
+}
+.filter-chip:hover {
+    background: var(--amber-dark);
+    color: #fff;
+}
+.filter-chip .remove {
+    cursor: pointer;
+    font-weight: 700;
+    margin-left: 4px;
+    font-size: .9rem;
+}
+
+/* ── Funnel ── */
+.funnel-bar {
+    height: 32px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: #f0f0f5;
+}
+.funnel-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--indigo), #3b3b8e);
+    border-radius: 6px;
+    transition: width .5s ease;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+}
+.funnel-fill span {
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Score Bars ── */
+.score-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: #e9ecef;
+    overflow: hidden;
+}
+.score-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width .4s ease;
+}
+
+/* ── Label Badges ── */
+.label-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* ── Segment Table ── */
+.table-seg th {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    border-bottom: 2px solid #e9ecef;
+}
+.table-seg td {
+    font-size: .85rem;
+    vertical-align: middle;
+}
+
+/* ── Doc Panel ── */
+.doc-panel {
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: .85rem;
+}
+
+/* ── Deployed Items ── */
+.deployed-item {
+    border-left: 3px solid var(--indigo);
+    padding-left: 12px;
+    margin-bottom: 12px;
+}
+
+/* ── Predict Card ── */
+.predict-card {
+    border-left: 4px solid var(--amber) !important;
+}
+
+/* ── Scatter ── */
+#scatterCanvas, #barCanvas {
+    max-height: 400px;
+}
+
+/* ── Text helpers ── */
+.text-amber {
+    color: var(--amber) !important;
+}
+.text-indigo {
+    color: var(--indigo) !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+    .seg-sidebar {
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ── Spinner override ── */
+.spinner-border.text-warning {
+    color: var(--amber) !important;
+}
+
+/* ── Ad Matcher ── */
+.form-check-input:checked {
+    background-color: var(--indigo);
+    border-color: var(--indigo);
+}

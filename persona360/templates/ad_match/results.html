@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Match Results{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:900px;">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-bullseye text-amber me-2"></i>Match Results</h2>
+        <a href="{{ url_for('ad_match.upload') }}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> New Analysis
+        </a>
+    </div>
+
+    <!-- Ad Summary -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="fw-bold"><i class="bi bi-megaphone me-1"></i> Ad Summary</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="small mb-1"><strong>Headline:</strong> <span id="resHeadline"></span></p>
+                    <p class="small mb-1"><strong>Category:</strong> <span id="resCategory"></span></p>
+                </div>
+                <div class="col-md-6">
+                    <p class="small mb-1"><strong>Objective:</strong> <span id="resObjective"></span></p>
+                    <p class="small mb-0"><strong>Body:</strong> <span id="resBody" class="text-muted"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Chart -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="fw-bold"><i class="bi bi-bar-chart me-1"></i> Segment Comparison</h6>
+            <canvas id="radarChart" height="300"></canvas>
+        </div>
+    </div>
+
+    <!-- Segment Cards -->
+    <div id="segmentCards"></div>
+</div>
+{% endblock %}

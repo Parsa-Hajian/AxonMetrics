@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <linearGradient id="axonGradD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00BFA6"/>
+      <stop offset="50%" style="stop-color:#2E75B6"/>
+      <stop offset="100%" style="stop-color:#7C8CF8"/>
+    </linearGradient>
+    <linearGradient id="nodeGlowD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00BFA6;stop-opacity:0.7"/>
+      <stop offset="100%" style="stop-color:#2E75B6;stop-opacity:0.7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(15, 12)">
+    <line x1="24" y1="24" x2="52" y2="14" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="24" y1="24" x2="52" y2="48" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="24" y1="72" x2="52" y2="48" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="24" y1="72" x2="52" y2="82" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="52" y1="14" x2="80" y2="34" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="52" y1="48" x2="80" y2="34" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="52" y1="48" x2="80" y2="62" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <line x1="52" y1="82" x2="80" y2="62" stroke="url(#nodeGlowD)" stroke-width="2" opacity="0.6"/>
+    <circle cx="24" cy="24" r="7" fill="url(#axonGradD)" opacity="0.9"/>
+    <circle cx="24" cy="72" r="7" fill="url(#axonGradD)" opacity="0.9"/>
+    <circle cx="52" cy="14" r="5.5" fill="#2E75B6" opacity="0.85"/>
+    <circle cx="52" cy="48" r="6.5" fill="url(#axonGradD)" opacity="0.95"/>
+    <circle cx="52" cy="82" r="5.5" fill="#2E75B6" opacity="0.85"/>
+    <circle cx="80" cy="34" r="7" fill="url(#axonGradD)" opacity="0.9"/>
+    <circle cx="80" cy="62" r="7" fill="url(#axonGradD)" opacity="0.9"/>
+    <circle cx="38" cy="19" r="2.5" fill="#00BFA6" opacity="0.9">
+      <animate attributeName="cx" values="28;48;28" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="66" cy="48" r="2.5" fill="#00BFA6" opacity="0.7">
+      <animate attributeName="cx" values="56;76;56" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="120" y="72" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="4" fill="#FFFFFF">AXON</text>
+  <text x="122" y="98" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" letter-spacing="5" fill="#8B9DC3">METRICS</text>
+</svg>

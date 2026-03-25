@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona360 Technical Documentation — Axon Metrics</title>
+<style>
+  /* ── Reset & Base ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #0d9488;
+    --blue:    #1e40af;
+    --dark:    #1e293b;
+    --mid:     #475569;
+    --light:   #f8fafc;
+    --border:  #cbd5e1;
+    --accent:  #0f766e;
+    --code-bg: #f1f5f9;
+  }
+
+  html { font-size: 17px; scroll-behavior: smooth; }
+
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.72;
+    color: var(--dark);
+    background: #fff;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── Typography ────────────────────────────────────────── */
+  h1 { font-size: 1.85rem; margin: 0 0 0.25rem; color: var(--dark); }
+  h2 { font-size: 1.45rem; margin: 2.8rem 0 0.9rem; color: var(--dark); border-bottom: 2px solid var(--teal); padding-bottom: 0.35rem; }
+  h3 { font-size: 1.15rem; margin: 2rem 0 0.6rem; color: var(--blue); }
+  h4 { font-size: 1.02rem; margin: 1.4rem 0 0.4rem; color: var(--mid); font-style: italic; }
+
+  p    { margin: 0 0 0.9rem; text-align: justify; }
+  ul, ol { margin: 0 0 1rem 1.6rem; }
+  li   { margin-bottom: 0.3rem; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  strong { font-weight: 700; }
+  em     { font-style: italic; }
+
+  /* ── Header ────────────────────────────────────────────── */
+  .doc-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border-bottom: 3px solid var(--teal);
+    padding-bottom: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  .doc-header svg { flex-shrink: 0; }
+  .doc-header .titles { flex: 1; }
+  .doc-header .subtitle {
+    font-size: 0.92rem;
+    color: var(--mid);
+    margin-top: 0.15rem;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  .doc-meta {
+    font-size: 0.82rem;
+    color: var(--mid);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    margin-bottom: 2.4rem;
+    padding-top: 0.5rem;
+  }
+
+  /* ── Table of Contents ─────────────────────────────────── */
+  .toc {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem 1.6rem;
+    margin-bottom: 2.4rem;
+  }
+  .toc h2 { font-size: 1.1rem; border: none; margin: 0 0 0.7rem; padding: 0; }
+  .toc ol { margin-left: 1.2rem; }
+  .toc li { margin-bottom: 0.2rem; font-size: 0.93rem; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .toc li ol { margin-top: 0.2rem; }
+
+  /* ── Code & Pre ────────────────────────────────────────── */
+  code {
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.88rem;
+    background: var(--code-bg);
+    padding: 0.12rem 0.35rem;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 0.6rem 0 1.2rem;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  /* ── Formula blocks ────────────────────────────────────── */
+  .formula {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1.1rem;
+    margin: 0.8rem 0 1.2rem;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.9rem;
+  }
+
+  /* ── Tables ────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0 1.4rem;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--light);
+    font-weight: 700;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--mid);
+  }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  /* ── Diagram boxes ─────────────────────────────────────── */
+  .diagram {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0 1.4rem;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* ── Section numbering (CSS counters) ──────────────────── */
+  body { counter-reset: h2counter; }
+  h2.numbered::before {
+    counter-increment: h2counter;
+    content: counter(h2counter) ". ";
+  }
+  h2.numbered { counter-reset: h3counter; }
+  h3.numbered::before {
+    counter-increment: h3counter;
+    content: counter(h2counter) "." counter(h3counter) " ";
+  }
+
+  /* ── Footnotes & references ────────────────────────────── */
+  .ref { font-size: 0.85rem; color: var(--mid); }
+
+  /* ── Print ─────────────────────────────────────────────── */
+  @media print {
+    body { max-width: 100%; padding: 0; font-size: 11pt; }
+    .toc { break-after: page; }
+    h2 { break-before: page; }
+    pre, .diagram { break-inside: avoid; }
+    a { color: var(--dark); }
+    a[href]::after { content: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     HEADER
+     ════════════════════════════════════════════════════════════ -->
+<header class="doc-header">
+  <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 100 100" aria-label="Axon Metrics logo">
+    <defs>
+      <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0d9488;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+      </linearGradient>
+      <linearGradient id="grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#0d9488;stop-opacity:0.6" />
+        <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0.6" />
+      </linearGradient>
+    </defs>
+    <!-- Connections -->
+    <line x1="50" y1="14" x2="22" y2="38" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="14" x2="78" y2="38" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="14" x2="50" y2="50" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="22" y1="38" x2="50" y2="50" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="78" y1="38" x2="50" y2="50" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="22" y1="38" x2="14" y2="68" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="22" y1="38" x2="40" y2="72" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="78" y1="38" x2="86" y2="68" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="78" y1="38" x2="60" y2="72" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="50" x2="40" y2="72" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="50" x2="60" y2="72" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="50" x2="14" y2="68" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="50" y1="50" x2="86" y2="68" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="14" y1="68" x2="32" y2="90" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="40" y1="72" x2="32" y2="90" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="60" y1="72" x2="68" y2="90" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="86" y1="68" x2="68" y2="90" stroke="url(#grad2)" stroke-width="2"/>
+    <line x1="40" y1="72" x2="68" y2="90" stroke="url(#grad2)" stroke-width="1.5"/>
+    <line x1="60" y1="72" x2="32" y2="90" stroke="url(#grad2)" stroke-width="1.5"/>
+    <!-- Nodes — Layer 1 (input) -->
+    <circle cx="50" cy="14" r="6" fill="url(#grad1)"/>
+    <!-- Layer 2 -->
+    <circle cx="22" cy="38" r="5.5" fill="url(#grad1)"/>
+    <circle cx="78" cy="38" r="5.5" fill="url(#grad1)"/>
+    <!-- Layer 3 (hidden) -->
+    <circle cx="50" cy="50" r="6.5" fill="url(#grad1)"/>
+    <!-- Layer 4 -->
+    <circle cx="14" cy="68" r="5" fill="url(#grad1)"/>
+    <circle cx="40" cy="72" r="5" fill="url(#grad1)"/>
+    <circle cx="60" cy="72" r="5" fill="url(#grad1)"/>
+    <circle cx="86" cy="68" r="5" fill="url(#grad1)"/>
+    <!-- Layer 5 (output) -->
+    <circle cx="32" cy="90" r="5.5" fill="url(#grad1)"/>
+    <circle cx="68" cy="90" r="5.5" fill="url(#grad1)"/>
+  </svg>
+  <div class="titles">
+    <h1>Persona360 &mdash; Technical Documentation</h1>
+    <div class="subtitle">User Segmentation &amp; Ad-to-Segment Matching System</div>
+  </div>
+</header>
+
+<div class="doc-meta">
+  <strong>Publisher:</strong> Axon Metrics &nbsp;|&nbsp;
+  <strong>Version:</strong> 1.0 &nbsp;|&nbsp;
+  <strong>Date:</strong> March 2026 &nbsp;|&nbsp;
+  <strong>Classification:</strong> Technical Reference
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+     ════════════════════════════════════════════════════════════ -->
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#data-architecture">Data Architecture</a>
+      <ol>
+        <li><a href="#data-model">Data Model Overview</a></li>
+        <li><a href="#erd">Entity-Relationship Diagram</a></li>
+        <li><a href="#schema">Schema Definitions</a></li>
+        <li><a href="#computed-fields">Computed User Profile Fields</a></li>
+        <li><a href="#storage">Storage Layer</a></li>
+      </ol>
+    </li>
+    <li><a href="#segmentation">Analytical Foundations &mdash; Segmentation</a>
+      <ol>
+        <li><a href="#seg-geographic">Geographic Segmentation</a></li>
+        <li><a href="#seg-demographic">Demographic Segmentation</a></li>
+        <li><a href="#seg-engagement">Engagement Segmentation</a></li>
+        <li><a href="#seg-interest">Interest Segmentation</a></li>
+        <li><a href="#seg-lifecycle">Lifecycle Segmentation</a></li>
+        <li><a href="#seg-rfm">RFM Segmentation</a></li>
+        <li><a href="#seg-cohort">Cohort Segmentation</a></li>
+        <li><a href="#seg-channel">Channel Segmentation</a></li>
+        <li><a href="#seg-campaign">Campaign Segmentation</a></li>
+        <li><a href="#seg-onboarding">Onboarding Segmentation</a></li>
+        <li><a href="#progressive-pipeline">Progressive Filter Pipeline</a></li>
+      </ol>
+    </li>
+    <li><a href="#predictive-models">Predictive Models</a>
+      <ol>
+        <li><a href="#churn-prediction">Churn Prediction</a></li>
+        <li><a href="#ltv">Lifetime Value Estimation</a></li>
+        <li><a href="#interest-affinity">Interest Affinity Prediction</a></li>
+      </ol>
+    </li>
+    <li><a href="#ad-matching">Ad-to-Segment Matching</a>
+      <ol>
+        <li><a href="#ad-problem">Problem Statement</a></li>
+        <li><a href="#ad-input">Input Processing</a></li>
+        <li><a href="#ad-scoring">Scoring Methodology</a></li>
+        <li><a href="#ad-output">Output Specification</a></li>
+      </ol>
+    </li>
+    <li><a href="#architecture">System Architecture</a></li>
+    <li><a href="#deployment">Deployment &amp; Operations</a></li>
+    <li><a href="#appendix-a">Appendix A: Segment Reference</a></li>
+    <li><a href="#appendix-b">Appendix B: Product Category Taxonomy</a></li>
+    <li><a href="#appendix-c">Appendix C: Ad Matching Scoring Weights</a></li>
+  </ol>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════
+     1. INTRODUCTION
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="introduction">Introduction</h2>
+
+<h3 class="numbered">Overview</h3>
+<p>
+Persona360 is a user segmentation and ad-to-segment matching application developed by Axon Metrics. It ingests user demographic data, behavioral event streams, purchase history, and campaign interaction records, then classifies each user across ten independent segmentation dimensions. A composite scoring engine subsequently evaluates advertisement content against the resulting segments to rank which user groups are most likely to respond to a given ad. The system is designed for analysts and operators who require transparent, rule-based segmentation with reproducible outputs.
+</p>
+
+<h3 class="numbered">The Problem</h3>
+<p>
+Audience segmentation is the structural foundation of marketing effectiveness. Without segmentation, campaigns are broadcast uniformly to heterogeneous populations, producing diluted response rates and inefficient allocation of advertising spend. The challenge is not merely <em>whether</em> to segment, but how to segment in a way that is multi-dimensional, operationally actionable, and compatible with downstream systems such as ad platforms and CRM tools.
+</p>
+<p>
+Most segmentation tools address one or two axes&mdash;typically demographic and geographic. This leaves behavioral, lifecycle, and engagement dimensions underutilized. Persona360 applies ten segmentation dimensions simultaneously and provides a progressive filtering pipeline that allows operators to compose precise audience definitions from any combination of those dimensions.
+</p>
+
+<h3 class="numbered">Intended Audience</h3>
+<p>
+This document is written for marketing teams, growth teams, ad buyers, and product managers who need to understand the system's analytical methodology. It assumes familiarity with basic marketing concepts (e.g., cohort analysis, recency-frequency-monetary models) but does not require programming knowledge. Sections containing scoring formulas and classification rules are presented with sufficient detail for technical reviewers to evaluate correctness and reproduce results.
+</p>
+
+<h3 class="numbered">Ad-to-Segment Matching</h3>
+<p>
+Traditional segmentation tools produce audience groups; the operator must then decide which groups to target with which advertisements. Persona360 extends the segmentation workflow by accepting an advertisement's content and objectives as input, scoring each segment across four matching dimensions (category affinity, demographic fit, behavioral propensity, and lifecycle alignment), and returning a ranked list of recommended segments. This closes the loop between audience definition and ad targeting within a single system.
+</p>
+
+<!-- ════════════════════════════════════════════════════════════
+     2. DATA ARCHITECTURE
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="data-architecture">Data Architecture</h2>
+
+<h3 class="numbered" id="data-model">Data Model Overview</h3>
+<p>
+The system operates on four primary entities. The following table summarizes the scale of each entity in the reference dataset:
+</p>
+
+<table>
+  <tr><th>Entity</th><th>Record Count</th><th>Primary Key</th><th>Description</th></tr>
+  <tr><td><code>users</code></td><td>25,000</td><td><code>user_id</code></td><td>Registered user accounts with demographic and status attributes</td></tr>
+  <tr><td><code>events</code></td><td>800,000</td><td><code>event_id</code></td><td>Behavioral events (17 distinct event types) with timestamps</td></tr>
+  <tr><td><code>orders</code></td><td>12,000</td><td><code>order_id</code></td><td>Purchase transactions with amount, item count, and category</td></tr>
+  <tr><td><code>campaign_interactions</code></td><td>30,000</td><td>(composite)</td><td>User interactions with marketing campaigns</td></tr>
+</table>
+
+<h3 class="numbered" id="erd">Entity-Relationship Diagram</h3>
+<div class="diagram">
++---------------------+          +----------------------+
+|       users         |          |       events         |
+|---------------------|          |----------------------|
+| PK  user_id         |&lt;---+----&gt;| PK  event_id         |
+|     full_name       |    |     | FK  user_id          |
+|     email           |    |     |     event_name       |
+|     age             |    |     |     timestamp        |
+|     gender          |    |     |     session_id       |
+|     city            |    |     +----------------------+
+|     state           |    |
+|     region          |    |     +----------------------+
+|     country         |    |     |       orders         |
+|     registration_   |    |     |----------------------|
+|       date          |    +----&gt;| PK  order_id         |
+|     acquisition_    |    |     | FK  user_id          |
+|       source        |    |     |     order_date       |
+|     user_type       |    |     |     total_amount     |
+|     account_status  |    |     |     item_count       |
+|     email_verified  |    |     |     category         |
+|     profile_        |    |     +----------------------+
+|       completed     |    |
+|     account_        |    |     +----------------------+
+|       verified      |    |     | campaign_interactions|
+|     platform        |    |     |----------------------|
+|     consent_*  (x4) |    +----&gt;| FK  user_id          |
++---------------------+          |     campaign_id      |
+                                  |     campaign_name    |
+  Cardinality:                    |     campaign_type    |
+  users 1 --- * events            |     interaction_type |
+  users 1 --- * orders            |     timestamp        |
+  users 1 --- * campaign_         +----------------------+
+                interactions</div>
+
+<h3 class="numbered" id="schema">Schema Definitions</h3>
+
+<h4>users</h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>user_id</code></td><td>INTEGER (PK)</td><td>Unique user identifier</td></tr>
+  <tr><td><code>full_name</code></td><td>TEXT</td><td>Display name</td></tr>
+  <tr><td><code>email</code></td><td>TEXT</td><td>Email address</td></tr>
+  <tr><td><code>age</code></td><td>INTEGER</td><td>Age in years at registration</td></tr>
+  <tr><td><code>gender</code></td><td>TEXT</td><td>M, F, or Other</td></tr>
+  <tr><td><code>city</code></td><td>TEXT</td><td>City of residence</td></tr>
+  <tr><td><code>state</code></td><td>TEXT</td><td>US state (two-letter code)</td></tr>
+  <tr><td><code>region</code></td><td>TEXT</td><td>Macro-region (Northeast, Southeast, Midwest, West, Southwest)</td></tr>
+  <tr><td><code>country</code></td><td>TEXT</td><td>Country code</td></tr>
+  <tr><td><code>registration_date</code></td><td>DATE</td><td>Account creation date</td></tr>
+  <tr><td><code>acquisition_source</code></td><td>TEXT</td><td>Channel through which the user was acquired</td></tr>
+  <tr><td><code>user_type</code></td><td>TEXT</td><td>Free, Premium, or Enterprise</td></tr>
+  <tr><td><code>account_status</code></td><td>TEXT</td><td>Active, Suspended, or Closed</td></tr>
+  <tr><td><code>email_verified</code></td><td>BOOLEAN</td><td>Whether email address has been confirmed</td></tr>
+  <tr><td><code>profile_completed</code></td><td>BOOLEAN</td><td>Whether the user has filled out their profile</td></tr>
+  <tr><td><code>account_verified</code></td><td>BOOLEAN</td><td>Whether identity verification is complete</td></tr>
+  <tr><td><code>platform</code></td><td>TEXT</td><td>Primary platform (Web, iOS, Android)</td></tr>
+  <tr><td><code>consent_email</code></td><td>BOOLEAN</td><td>Consent to receive email communications</td></tr>
+  <tr><td><code>consent_push</code></td><td>BOOLEAN</td><td>Consent to receive push notifications</td></tr>
+  <tr><td><code>consent_analytics</code></td><td>BOOLEAN</td><td>Consent to behavioral analytics collection</td></tr>
+  <tr><td><code>consent_third_party</code></td><td>BOOLEAN</td><td>Consent to third-party data sharing</td></tr>
+</table>
+
+<h4>events</h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>event_id</code></td><td>INTEGER (PK)</td><td>Unique event identifier</td></tr>
+  <tr><td><code>user_id</code></td><td>INTEGER (FK)</td><td>Reference to <code>users.user_id</code></td></tr>
+  <tr><td><code>event_name</code></td><td>TEXT</td><td>One of 17 event types (e.g., page_view, add_to_cart, purchase, search, login)</td></tr>
+  <tr><td><code>timestamp</code></td><td>DATETIME</td><td>UTC timestamp of the event</td></tr>
+  <tr><td><code>session_id</code></td><td>TEXT</td><td>Session grouping identifier</td></tr>
+</table>
+
+<h4>orders</h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>order_id</code></td><td>INTEGER (PK)</td><td>Unique order identifier</td></tr>
+  <tr><td><code>user_id</code></td><td>INTEGER (FK)</td><td>Reference to <code>users.user_id</code></td></tr>
+  <tr><td><code>order_date</code></td><td>DATE</td><td>Date of purchase</td></tr>
+  <tr><td><code>total_amount</code></td><td>DECIMAL</td><td>Order total in USD</td></tr>
+  <tr><td><code>item_count</code></td><td>INTEGER</td><td>Number of items in the order</td></tr>
+  <tr><td><code>category</code></td><td>TEXT</td><td>Primary product category (one of 10; see Appendix B)</td></tr>
+</table>
+
+<h4>campaign_interactions</h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>user_id</code></td><td>INTEGER (FK)</td><td>Reference to <code>users.user_id</code></td></tr>
+  <tr><td><code>campaign_id</code></td><td>TEXT</td><td>Campaign identifier</td></tr>
+  <tr><td><code>campaign_name</code></td><td>TEXT</td><td>Human-readable campaign name</td></tr>
+  <tr><td><code>campaign_type</code></td><td>TEXT</td><td>Email, Push, Social, Display, or Direct</td></tr>
+  <tr><td><code>interaction_type</code></td><td>TEXT</td><td>Sent, Delivered, Opened, Clicked, Converted</td></tr>
+  <tr><td><code>timestamp</code></td><td>DATETIME</td><td>Interaction timestamp</td></tr>
+</table>
+
+<h3 class="numbered" id="computed-fields">Computed User Profile Fields</h3>
+<p>
+At query time, the system computes the following aggregate fields for each user by joining across the primary tables. These derived attributes serve as inputs to segmentation classifiers and predictive models.
+</p>
+<table>
+  <tr><th>Field</th><th>Derivation</th><th>Type</th></tr>
+  <tr><td><code>event_count</code></td><td><code>COUNT(*)</code> from <code>events</code> where <code>user_id</code> matches</td><td>INTEGER</td></tr>
+  <tr><td><code>active_days</code></td><td><code>COUNT(DISTINCT DATE(timestamp))</code> from <code>events</code></td><td>INTEGER</td></tr>
+  <tr><td><code>days_since_last_activity</code></td><td><code>CURRENT_DATE - MAX(DATE(timestamp))</code> from <code>events</code></td><td>INTEGER</td></tr>
+  <tr><td><code>order_count</code></td><td><code>COUNT(*)</code> from <code>orders</code> where <code>user_id</code> matches</td><td>INTEGER</td></tr>
+  <tr><td><code>total_spent</code></td><td><code>SUM(total_amount)</code> from <code>orders</code></td><td>DECIMAL</td></tr>
+  <tr><td><code>avg_order_value</code></td><td><code>total_spent / order_count</code> (null if <code>order_count = 0</code>)</td><td>DECIMAL</td></tr>
+</table>
+
+<h3 class="numbered" id="storage">Storage Layer</h3>
+<p>
+The reference implementation uses SQLite as the primary data store. For read-heavy analytical workloads, frequently accessed query results are cached as Apache Parquet files, which provide columnar compression and efficient range scans. This dual-layer approach balances write simplicity (SQLite) with analytical read performance (Parquet). The Parquet cache is invalidated and regenerated when underlying data changes.
+</p>
+
+<!-- ════════════════════════════════════════════════════════════
+     3. SEGMENTATION
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="segmentation">Analytical Foundations &mdash; Segmentation</h2>
+
+<p>
+Persona360 classifies users along ten independent segmentation dimensions. Each dimension represents a distinct analytical lens; together, they produce a multi-faceted profile for every user. The dimensions are intentionally orthogonal: geographic segmentation is independent of engagement segmentation, which is independent of lifecycle segmentation, and so on. This orthogonality enables the progressive filter pipeline (Section 3.11) to compose arbitrarily specific audiences by intersecting selections across multiple dimensions.
+</p>
+<p>
+For each dimension described below, the documentation specifies: (a) what the dimension measures, (b) the exact classification rules and thresholds, and (c) the marketing rationale.
+</p>
+
+<!-- ──── 3.1 Geographic ──── -->
+<h3 class="numbered" id="seg-geographic">Geographic Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's physical location, derived from registration data.</p>
+
+<p><strong>Classification:</strong> Users are classified into five US macro-regions by direct mapping from the <code>state</code> field on the user record. The mapping is deterministic and exhaustive for US states.</p>
+
+<table>
+  <tr><th>Region</th><th>States (representative)</th></tr>
+  <tr><td>Northeast</td><td>CT, DE, MA, MD, ME, NH, NJ, NY, PA, RI, VT</td></tr>
+  <tr><td>Southeast</td><td>AL, AR, FL, GA, KY, LA, MS, NC, SC, TN, VA, WV</td></tr>
+  <tr><td>Midwest</td><td>IA, IL, IN, KS, MI, MN, MO, ND, NE, OH, SD, WI</td></tr>
+  <tr><td>West</td><td>AK, CA, CO, HI, ID, MT, NV, OR, UT, WA, WY</td></tr>
+  <tr><td>Southwest</td><td>AZ, NM, OK, TX</td></tr>
+</table>
+
+<p>State-level drill-down is available within each region for more precise geographic targeting.</p>
+
+<p><strong>Marketing rationale:</strong> Geographic segmentation enables region-specific campaigns (e.g., seasonal promotions aligned with climate zones, compliance with state-level regulations, or localized inventory availability).</p>
+
+<!-- ──── 3.2 Demographic ──── -->
+<h3 class="numbered" id="seg-demographic">Demographic Segmentation</h3>
+
+<p><strong>What it measures:</strong> Age, gender, and subscription tier of the user.</p>
+
+<p><strong>Classification:</strong> Three sub-dimensions are available, each with discrete categories:</p>
+
+<table>
+  <tr><th>Sub-dimension</th><th>Categories</th></tr>
+  <tr><td>Age Group</td><td>18&ndash;24, 25&ndash;34, 35&ndash;44, 45&ndash;54, 55&ndash;64, 65+</td></tr>
+  <tr><td>Gender</td><td>M, F, Other</td></tr>
+  <tr><td>User Type</td><td>Free, Premium, Enterprise</td></tr>
+</table>
+
+<p>
+These sub-dimensions support multi-dimensional cross-tabulation. For example, an operator can select "Female, 25&ndash;34, Premium" to isolate that specific intersection. Classification is direct: age is bucketed from the <code>age</code> field, gender and user type are read as-is from the user record.
+</p>
+
+<p><strong>Marketing rationale:</strong> Demographic segmentation is the most widely understood targeting axis. Age and gender inform creative tone and imagery; user type (subscription tier) correlates with willingness to pay and feature usage patterns.</p>
+
+<!-- ──── 3.3 Engagement ──── -->
+<h3 class="numbered" id="seg-engagement">Engagement Segmentation</h3>
+
+<p><strong>What it measures:</strong> The intensity and recency of a user's behavioral activity within the platform.</p>
+
+<p><strong>Classification:</strong> Users are classified into five tiers based on their computed <code>event_count</code>, <code>active_days</code>, and <code>days_since_last_activity</code> values. The rules are evaluated in order; the first matching rule determines the classification.</p>
+
+<table>
+  <tr><th>Tier</th><th>Criteria</th></tr>
+  <tr><td>Power User</td><td><code>event_count &ge; 100</code> AND <code>active_days &ge; 20</code></td></tr>
+  <tr><td>Active</td><td><code>event_count &ge; 30</code> AND <code>active_days &ge; 10</code></td></tr>
+  <tr><td>Casual</td><td><code>event_count &ge; 5</code> AND <code>active_days &ge; 3</code></td></tr>
+  <tr><td>Dormant</td><td><code>event_count &ge; 1</code> AND <code>days_since_last_activity &ge; 30</code></td></tr>
+  <tr><td>Never Active</td><td><code>event_count = 0</code></td></tr>
+</table>
+
+<p><strong>Marketing rationale:</strong> Engagement tiers determine the appropriate communication strategy. Power Users respond to loyalty rewards and feature announcements; Dormant users require reactivation campaigns; Never Active users need onboarding nudges. Treating these groups uniformly would produce poor results across all segments.</p>
+
+<!-- ──── 3.4 Interest ──── -->
+<h3 class="numbered" id="seg-interest">Interest Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's primary product category affinity, inferred from purchase and browse data.</p>
+
+<p><strong>Classification:</strong> For each user, the system tallies all interactions (purchases, page views, and searches) associated with product categories. The category with the highest interaction frequency is assigned as that user's primary interest. Ties are resolved by most recent interaction. The ten categories are enumerated in Appendix B.</p>
+
+<p><strong>Marketing rationale:</strong> Interest segmentation enables category-specific campaigns and product recommendations. A user whose primary interest is "Electronics" responds to different creative than one interested in "Health &amp; Wellness."</p>
+
+<!-- ──── 3.5 Lifecycle ──── -->
+<h3 class="numbered" id="seg-lifecycle">Lifecycle Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's current stage in the customer lifecycle, from initial registration through potential churn.</p>
+
+<p><strong>Classification:</strong> The lifecycle model defines seven stages. Classification uses <code>registration_date</code>, <code>event_count</code>, <code>active_days</code>, and <code>days_since_last_activity</code>.</p>
+
+<table>
+  <tr><th>Stage</th><th>Criteria</th></tr>
+  <tr><td>New</td><td>Registered fewer than 7 days ago</td></tr>
+  <tr><td>Onboarding</td><td>Registered 7&ndash;30 days ago AND fewer than 5 events</td></tr>
+  <tr><td>Active</td><td>Regular recent activity (active within the last 14 days, 5+ events)</td></tr>
+  <tr><td>Loyal</td><td>Registered 60+ days ago with consistent activity (active within the last 14 days, 20+ active days)</td></tr>
+  <tr><td>At-Risk</td><td>Previously active but declining trend (last activity 14&ndash;30 days ago)</td></tr>
+  <tr><td>Dormant</td><td>No activity in the last 30&ndash;60 days</td></tr>
+  <tr><td>Churned</td><td>No activity in 60+ days</td></tr>
+</table>
+
+<p><strong>State transition diagram:</strong></p>
+<div class="diagram">
+                    +-------+
+                    |  New  |
+                    +---+---+
+                        |
+                        v
+                  +-----------+
+                  | Onboarding|
+                  +-----+-----+
+                        |
+               +--------+--------+
+               v                 v
+          +--------+        +--------+
+          | Active |&lt;------&gt;|  Loyal |
+          +---+----+        +---+----+
+              |                 |
+              v                 v
+          +---------+     +---------+
+          | At-Risk |&lt;----| At-Risk |
+          +----+----+     +---------+
+               |
+               v
+          +---------+
+          | Dormant |
+          +----+----+
+               |
+               v
+          +---------+
+          | Churned |
+          +---------+
+
+  Note: Reactivation (Dormant/Churned back to Active) is possible
+  if the user resumes activity. Arrows show predominant transitions.</div>
+
+<p><strong>Marketing rationale:</strong> Each lifecycle stage calls for a different communication strategy. New users need welcome sequences; Onboarding users need guidance; At-Risk users need retention interventions; Churned users may warrant win-back campaigns with different economics.</p>
+
+<!-- ──── 3.6 RFM ──── -->
+<h3 class="numbered" id="seg-rfm">RFM (Recency &times; Frequency) Segmentation</h3>
+
+<p><strong>What it measures:</strong> A two-dimensional model combining how recently a user was active (Recency) with how often they are active (Frequency). This is an adaptation of the Recency-Frequency-Monetary (RFM) framework introduced by Hughes (1994).</p>
+
+<p class="ref">Reference: Hughes, A.M. (1994). <em>Strategic Database Marketing</em>. Probus Publishing.</p>
+
+<p><strong>Scoring:</strong></p>
+
+<p>Each user receives a Recency score and a Frequency score on a 1&ndash;5 scale:</p>
+
+<div class="formula">
+Recency Score (R):
+  R = 5  if  days_since_last_activity &le; 7
+  R = 4  if  days_since_last_activity &le; 14
+  R = 3  if  days_since_last_activity &le; 30
+  R = 2  if  days_since_last_activity &le; 60
+  R = 1  if  days_since_last_activity &gt; 60
+
+Frequency Score (F):
+  F = 5  if  active_days &ge; 20
+  F = 4  if  active_days &ge; 12
+  F = 3  if  active_days &ge; 6
+  F = 2  if  active_days &ge; 2
+  F = 1  if  active_days &lt; 2
+</div>
+
+<p><strong>Classification matrix:</strong> The R and F scores are combined to produce segment labels:</p>
+
+<table>
+  <tr>
+    <th></th>
+    <th>F = 5</th><th>F = 4</th><th>F = 3</th><th>F = 2</th><th>F = 1</th>
+  </tr>
+  <tr>
+    <td><strong>R = 5</strong></td>
+    <td>Champion</td><td>Champion</td><td>Potential Loyalist</td><td>Potential Loyalist</td><td>Potential Loyalist</td>
+  </tr>
+  <tr>
+    <td><strong>R = 4</strong></td>
+    <td>Champion</td><td>Loyal</td><td>Loyal</td><td>Potential Loyalist</td><td>Potential Loyalist</td>
+  </tr>
+  <tr>
+    <td><strong>R = 3</strong></td>
+    <td>Loyal</td><td>Loyal</td><td>At-Risk</td><td>At-Risk</td><td>Hibernating</td>
+  </tr>
+  <tr>
+    <td><strong>R = 2</strong></td>
+    <td>At-Risk</td><td>At-Risk</td><td>Hibernating</td><td>Hibernating</td><td>Lost</td>
+  </tr>
+  <tr>
+    <td><strong>R = 1</strong></td>
+    <td>At-Risk</td><td>Hibernating</td><td>Hibernating</td><td>Lost</td><td>Lost</td>
+  </tr>
+</table>
+
+<p><strong>Marketing rationale:</strong> RFM segmentation identifies users who are both recent and frequent (Champions) versus those who were once active but have lapsed (At-Risk, Hibernating, Lost). This enables differentiated investment: Champions may receive exclusive offers to deepen loyalty, while Hibernating users receive reactivation campaigns with different messaging and incentive structures.</p>
+
+<!-- ──── 3.7 Cohort ──── -->
+<h3 class="numbered" id="seg-cohort">Cohort Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's registration month, enabling time-based cohort analysis.</p>
+
+<p><strong>Classification:</strong> Users are grouped by the year-month of their <code>registration_date</code> (e.g., 2025-01, 2025-02). This is a straightforward temporal grouping with no thresholds or heuristics.</p>
+
+<p><strong>Marketing rationale:</strong> Cohort analysis reveals how user behavior evolves over time after registration. Comparing retention curves or spending patterns across cohorts can expose the impact of product changes, seasonal effects, or shifts in acquisition channel quality. Vintage comparison (e.g., "Do users acquired in Q1 retain better than those acquired in Q3?") is a standard analytical technique that cohort segmentation directly supports.</p>
+
+<!-- ──── 3.8 Channel ──── -->
+<h3 class="numbered" id="seg-channel">Channel Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's preferred marketing communication channel, inferred from campaign interaction data.</p>
+
+<p><strong>Classification:</strong> For each user, the system counts the number of positive interactions (Opened, Clicked, Converted) across each campaign type (Email, Push, Social, Display, Direct). The channel with the highest positive interaction count is assigned as the user's preferred channel. Users with no campaign interactions are classified as "Unknown."</p>
+
+<p><strong>Marketing rationale:</strong> Channel preference segmentation ensures that campaigns are delivered through the medium where each user is most responsive. Sending a push notification to a user who consistently engages through email reduces response rates and may increase opt-out risk.</p>
+
+<!-- ──── 3.9 Campaign ──── -->
+<h3 class="numbered" id="seg-campaign">Campaign Segmentation</h3>
+
+<p><strong>What it measures:</strong> The user's overall level of engagement with marketing campaigns, regardless of channel.</p>
+
+<p><strong>Classification:</strong></p>
+
+<table>
+  <tr><th>Level</th><th>Criteria</th></tr>
+  <tr><td>Enthusiast</td><td>High interaction count; frequent clicks and conversions across multiple campaigns</td></tr>
+  <tr><td>Occasional</td><td>Moderate interaction; opens and occasional clicks</td></tr>
+  <tr><td>Passive</td><td>View-only behavior; impressions or deliveries recorded but no active engagement</td></tr>
+  <tr><td>Non-Participant</td><td>No campaign interaction records</td></tr>
+</table>
+
+<p><strong>Marketing rationale:</strong> Campaign affinity determines message saturation strategy. Enthusiasts can receive higher campaign frequency without fatigue risk; Non-Participants may need alternative acquisition tactics (e.g., in-product messaging rather than external campaigns).</p>
+
+<!-- ──── 3.10 Onboarding ──── -->
+<h3 class="numbered" id="seg-onboarding">Onboarding Segmentation</h3>
+
+<p><strong>What it measures:</strong> The degree to which a user has completed the registration and profile setup process.</p>
+
+<p><strong>Classification:</strong> Based on three Boolean flags on the user record:</p>
+
+<table>
+  <tr><th>Stage</th><th>Criteria</th></tr>
+  <tr><td>Complete</td><td><code>email_verified = true</code> AND <code>profile_completed = true</code> AND <code>account_verified = true</code></td></tr>
+  <tr><td>Almost</td><td><code>email_verified = true</code> AND <code>profile_completed = true</code> AND <code>account_verified = false</code></td></tr>
+  <tr><td>Partial</td><td><code>email_verified = true</code> AND <code>profile_completed = false</code></td></tr>
+  <tr><td>Minimal</td><td><code>email_verified = false</code> (registered only)</td></tr>
+</table>
+
+<p><strong>Marketing rationale:</strong> Users with incomplete onboarding represent unrealized activation potential. Targeted nudges (e.g., "Verify your email to unlock feature X") have measurably higher conversion rates when directed at specific completion stages rather than broadcast to all incomplete profiles.</p>
+
+<!-- ──── 3.11 Progressive Filter Pipeline ──── -->
+<h3 class="numbered" id="progressive-pipeline">Progressive Filter Pipeline</h3>
+
+<p>
+The ten segmentation dimensions described above are applied through a progressive filter pipeline. This mechanism allows operators to compose multi-dimensional audience definitions by sequentially adding segment filters.
+</p>
+
+<p><strong>Workflow:</strong></p>
+<ol>
+  <li>The operator selects a segmentation dimension (e.g., Geographic).</li>
+  <li>Within that dimension, one or more categories are selected (e.g., "Northeast").</li>
+  <li>The system filters the user population to only those matching the selected category. A running count is displayed.</li>
+  <li>The operator adds another dimension (e.g., Engagement) and selects a category (e.g., "Active").</li>
+  <li>The system computes the intersection of all active filters. The audience narrows at each step.</li>
+  <li>Steps 4&ndash;5 repeat for as many dimensions as desired.</li>
+</ol>
+
+<p><strong>Formally:</strong></p>
+<div class="formula">
+Audience = S<sub>1</sub> &cap; S<sub>2</sub> &cap; ... &cap; S<sub>n</sub>
+
+where S<sub>i</sub> is the set of users matching the selected category in dimension i.
+</div>
+
+<p>
+A funnel visualization displays the count reduction at each filter stage, providing immediate feedback on how each additional filter narrows the audience. This helps operators avoid over-segmenting to the point where the resulting audience is too small for statistical significance.
+</p>
+
+<p><strong>Export:</strong> The filtered user list can be exported as CSV or Excel for use in external systems (ad platforms, CRM, email service providers).</p>
+
+<!-- ════════════════════════════════════════════════════════════
+     4. PREDICTIVE MODELS
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="predictive-models">Predictive Models</h2>
+
+<p>
+Persona360 includes three predictive models that extend rule-based segmentation with probabilistic estimates. All models use gradient boosting implementations and share a common feature set derived from the user profile and computed fields.
+</p>
+
+<h3 class="numbered" id="churn-prediction">Churn Prediction</h3>
+
+<p><strong>Model type:</strong> Gradient Boosting Classifier (binary classification).</p>
+
+<p><strong>Feature vector:</strong></p>
+<table>
+  <tr><th>Feature</th><th>Source</th><th>Encoding</th></tr>
+  <tr><td><code>age</code></td><td>users.age</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>gender_encoded</code></td><td>users.gender</td><td>Label-encoded integer</td></tr>
+  <tr><td><code>region_encoded</code></td><td>users.region</td><td>Label-encoded integer</td></tr>
+  <tr><td><code>event_count</code></td><td>Computed</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>active_days</code></td><td>Computed</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>days_since_last_activity</code></td><td>Computed</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>order_count</code></td><td>Computed</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>total_spent</code></td><td>Computed</td><td>Numeric (raw)</td></tr>
+  <tr><td><code>user_type_encoded</code></td><td>users.user_type</td><td>Label-encoded integer</td></tr>
+</table>
+
+<p><strong>Target variable:</strong> Binary label (1 = churned, 0 = not churned). A user is labeled as churned if <code>days_since_last_activity &gt; 60</code>.</p>
+
+<p><strong>Output:</strong> A probability value in the range [0, 1], representing the estimated likelihood that the user will churn. The decision threshold for classification is 0.5 by default but can be adjusted based on the cost asymmetry between false positives and false negatives.</p>
+
+<div class="formula">
+P(churn | X) = f<sub>GBC</sub>(age, gender_enc, region_enc, event_count, active_days, days_since_last, order_count, total_spent, user_type_enc)
+</div>
+
+<p><strong>Limitations:</strong> The model is trained on synthetic data in the reference dataset. For production use, cross-validation on real data is necessary to establish reliable performance metrics (AUC-ROC, precision-recall). Feature importance rankings from the synthetic model may not transfer to production distributions.</p>
+
+<h3 class="numbered" id="ltv">Lifetime Value Estimation</h3>
+
+<p><strong>Model type:</strong> Gradient Boosting Regressor (continuous prediction).</p>
+
+<p><strong>Feature vector:</strong> Identical to the churn prediction model (see table above).</p>
+
+<p><strong>Target variable:</strong> <code>total_spent</code> (continuous, in USD). This represents observed lifetime value to date, not a forward-looking projection.</p>
+
+<p><strong>Output:</strong> A predicted dollar value representing the expected total spending for a user with the given feature profile.</p>
+
+<div class="formula">
+LTV&#x0302; = f<sub>GBR</sub>(age, gender_enc, region_enc, event_count, active_days, days_since_last, order_count, total_spent, user_type_enc)
+</div>
+
+<p><strong>Limitations:</strong> The model predicts observed cumulative spend, which is a proxy for lifetime value rather than a true forward-looking LTV estimate. Censoring effects (newer users have had less time to spend) are not explicitly modeled. The same synthetic data caveat applies.</p>
+
+<h3 class="numbered" id="interest-affinity">Interest Affinity Prediction</h3>
+
+<p><strong>Model type:</strong> Multi-class classification (Gradient Boosting Classifier with multi-class objective).</p>
+
+<p><strong>Target variable:</strong> Primary product category (one of 10 categories; see Appendix B).</p>
+
+<p><strong>Output:</strong> The predicted most likely product category for each user, along with class probabilities across all 10 categories.</p>
+
+<p><strong>Use case:</strong> Interest affinity prediction is particularly useful for users who have not yet made a purchase. For these users, the model infers likely category interest from demographic and behavioral signals, enabling pre-purchase targeting.</p>
+
+<!-- ════════════════════════════════════════════════════════════
+     5. AD-TO-SEGMENT MATCHING
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="ad-matching">Ad-to-Segment Matching</h2>
+
+<h3 class="numbered" id="ad-problem">Problem Statement</h3>
+<p>
+Given an advertisement's content and objectives, identify which user segments are most likely to respond positively. This is the inverse of the typical targeting workflow: rather than the operator selecting segments manually based on intuition, the system evaluates all available segments against the ad's characteristics and produces a ranked recommendation.
+</p>
+<p>
+The matching operates at the segment level, not the individual user level. Each segment (defined by the segmentation pipeline) is scored as a unit against the ad, producing a composite match score.
+</p>
+
+<h3 class="numbered" id="ad-input">Input Processing</h3>
+
+<p>The ad-to-segment matching engine accepts the following inputs:</p>
+
+<table>
+  <tr><th>Input</th><th>Type</th><th>Required</th><th>Description</th></tr>
+  <tr><td>Ad headline</td><td>Text</td><td>Yes</td><td>The primary headline of the advertisement</td></tr>
+  <tr><td>Ad body copy</td><td>Text</td><td>Yes</td><td>The full body text of the advertisement</td></tr>
+  <tr><td>Target category</td><td>Enum</td><td>Yes</td><td>Primary product category the ad promotes (one of 10)</td></tr>
+  <tr><td>Ad objective</td><td>Enum</td><td>Yes</td><td>Awareness, Engagement, Conversion, or Retention</td></tr>
+  <tr><td>Target age range</td><td>Range</td><td>No</td><td>Optional minimum and maximum age</td></tr>
+  <tr><td>Target gender</td><td>Enum</td><td>No</td><td>Optional gender preference</td></tr>
+</table>
+
+<p><strong>Signal extraction:</strong> The ad headline and body copy undergo text signal extraction:</p>
+<ul>
+  <li><strong>Keyword matching:</strong> The text is scanned against a category taxonomy dictionary. Matched keywords reinforce or adjust the declared target category.</li>
+  <li><strong>Demographic indicators:</strong> Terms suggesting age or gender targeting are detected (e.g., "young professionals," "mothers," "retirees").</li>
+  <li><strong>Tone markers:</strong> The text is analyzed for indicators of the ad's objective (e.g., "discover" suggests Awareness; "limited time" suggests Conversion).</li>
+</ul>
+
+<h3 class="numbered" id="ad-scoring">Scoring Methodology</h3>
+
+<p>
+Each candidate segment is scored across four dimensions. The dimensions are weighted and combined into a composite score.
+</p>
+
+<h4>Dimension 1: Category Match (Weight: 35%)</h4>
+<p>
+This dimension measures how well the ad's target product category aligns with the segment's interest distribution.
+</p>
+<div class="formula">
+category_score = (count of segment users whose primary interest = ad target category) / (total segment users) &times; 100
+</div>
+<p>A segment where 80% of users have a primary interest matching the ad's category receives a category score of 80. A segment with 0% overlap receives 0.</p>
+
+<h4>Dimension 2: Demographic Match (Weight: 25%)</h4>
+<p>
+If the advertiser specifies a target age range or gender, this dimension measures the overlap between those targets and the segment's demographic composition.
+</p>
+<div class="formula">
+If target_age specified:
+  age_score = (count of segment users within target age range) / (total segment users) &times; 100
+
+If target_gender specified:
+  gender_score = (count of segment users matching target gender) / (total segment users) &times; 100
+
+demographic_score = mean(age_score, gender_score)  [only over specified targets]
+
+If neither specified:
+  demographic_score = 50  (neutral default)
+</div>
+
+<h4>Dimension 3: Behavioral Match (Weight: 25%)</h4>
+<p>
+This dimension assigns a fixed score based on the engagement tier composition of the segment. The rationale is that higher engagement correlates with higher ad responsiveness.
+</p>
+<table>
+  <tr><th>Engagement Tier</th><th>Score</th></tr>
+  <tr><td>Power User</td><td>90</td></tr>
+  <tr><td>Active</td><td>75</td></tr>
+  <tr><td>Casual</td><td>50</td></tr>
+  <tr><td>Dormant</td><td>20</td></tr>
+  <tr><td>Never Active</td><td>5</td></tr>
+</table>
+<p>For segments defined along a non-engagement dimension (e.g., a geographic segment), the behavioral score is computed as the weighted average of the above scores based on the engagement tier distribution within that segment.</p>
+
+<h4>Dimension 4: Lifecycle Match (Weight: 15%)</h4>
+<p>
+The lifecycle score varies based on the ad's stated objective. Different objectives are best served by users at different lifecycle stages.
+</p>
+<table>
+  <tr>
+    <th>Lifecycle Stage</th>
+    <th>Awareness</th><th>Engagement</th><th>Conversion</th><th>Retention</th>
+  </tr>
+  <tr><td>New</td><td>90</td><td>50</td><td>30</td><td>20</td></tr>
+  <tr><td>Onboarding</td><td>80</td><td>70</td><td>40</td><td>30</td></tr>
+  <tr><td>Active</td><td>50</td><td>90</td><td>80</td><td>40</td></tr>
+  <tr><td>Loyal</td><td>30</td><td>60</td><td>90</td><td>50</td></tr>
+  <tr><td>Potential Loyalist</td><td>60</td><td>70</td><td>70</td><td>40</td></tr>
+  <tr><td>At-Risk</td><td>20</td><td>40</td><td>50</td><td>90</td></tr>
+  <tr><td>Dormant</td><td>10</td><td>20</td><td>30</td><td>70</td></tr>
+  <tr><td>Churned</td><td>5</td><td>10</td><td>15</td><td>50</td></tr>
+</table>
+<p>For mixed-lifecycle segments, the lifecycle score is the weighted average over the segment's lifecycle stage distribution.</p>
+
+<h4>Composite Score</h4>
+<div class="formula">
+composite_score = 0.35 &times; category_score + 0.25 &times; demographic_score + 0.25 &times; behavioral_score + 0.15 &times; lifecycle_score
+</div>
+
+<p>All component scores are on a 0&ndash;100 scale, so the composite score is also in [0, 100]. Higher values indicate stronger predicted match between the ad and the segment.</p>
+
+<h3 class="numbered" id="ad-output">Output Specification</h3>
+
+<p>The matching engine returns the top 5 segments ranked by composite score. For each recommended segment, the output includes:</p>
+
+<table>
+  <tr><th>Field</th><th>Description</th></tr>
+  <tr><td>Segment name</td><td>Human-readable label (e.g., "Northeast &times; Active &times; Electronics")</td></tr>
+  <tr><td>Composite score</td><td>Weighted score on 0&ndash;100 scale</td></tr>
+  <tr><td>Component scores</td><td>Individual scores for each of the four dimensions</td></tr>
+  <tr><td>Reach estimate</td><td>Number of users in the segment</td></tr>
+  <tr><td>Engagement prediction</td><td>Expected engagement rate based on the segment's historical campaign interaction rate</td></tr>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════
+     6. SYSTEM ARCHITECTURE
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="architecture">System Architecture</h2>
+
+<h3 class="numbered">Application Framework</h3>
+<p>
+Persona360 is built on Flask, using the Blueprint pattern to organize the application into modular components. The two primary blueprints are:
+</p>
+<ul>
+  <li><code>seg</code> &mdash; Handles all segmentation-related routes: segment selection, filter application, audience computation, and export.</li>
+  <li><code>ad_match</code> &mdash; Handles ad input processing, scoring, and result rendering for the ad-to-segment matching feature.</li>
+</ul>
+
+<h3 class="numbered">Segment Base Class Pattern</h3>
+<p>
+All ten segmentation dimensions are implemented as subclasses of an abstract <code>Segment</code> base class. The base class defines three abstract methods:
+</p>
+<pre>
+class Segment(ABC):
+    @abstractmethod
+    def get_data(self) -> DataFrame:
+        """Retrieve raw data for this segment dimension."""
+        ...
+
+    @abstractmethod
+    def classify(self, data: DataFrame) -> DataFrame:
+        """Apply classification rules, returning data with segment labels."""
+        ...
+
+    @abstractmethod
+    def run(self) -> dict:
+        """Execute full pipeline: get_data → classify → aggregate."""
+        ...
+</pre>
+<p>
+This pattern ensures that adding a new segmentation dimension requires only implementing these three methods, with no changes to the pipeline or UI code. The progressive filter pipeline interacts exclusively with the base class interface.
+</p>
+
+<h3 class="numbered">Data Layer Abstraction</h3>
+<p>
+Data access is abstracted behind a repository layer that separates query construction from storage engine specifics. This abstraction enables the SQLite-to-PostgreSQL migration path described in Section 7 without changes to segment or model code.
+</p>
+
+<!-- ════════════════════════════════════════════════════════════
+     7. DEPLOYMENT & OPERATIONS
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="deployment">Deployment &amp; Operations</h2>
+
+<h3 class="numbered">Container Deployment</h3>
+<p>
+The application is packaged as a Docker image. The provided <code>Dockerfile</code> builds a production image with gunicorn as the WSGI server. A typical deployment command:
+</p>
+<pre>
+docker build -t persona360:latest .
+docker run -p 8000:8000 \
+  -e FLASK_ENV=production \
+  -e DATABASE_URL=/data/persona360.db \
+  -v /host/data:/data \
+  persona360:latest
+</pre>
+
+<h3 class="numbered">Environment Configuration</h3>
+<table>
+  <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+  <tr><td><code>FLASK_ENV</code></td><td><code>production</code></td><td>Flask environment mode</td></tr>
+  <tr><td><code>DATABASE_URL</code></td><td><code>./persona360.db</code></td><td>Path to SQLite database</td></tr>
+  <tr><td><code>GUNICORN_WORKERS</code></td><td><code>4</code></td><td>Number of gunicorn worker processes</td></tr>
+  <tr><td><code>PARQUET_CACHE_DIR</code></td><td><code>./cache</code></td><td>Directory for Parquet cache files</td></tr>
+</table>
+
+<h3 class="numbered">Scaling Path: SQLite to PostgreSQL</h3>
+<p>
+The reference implementation uses SQLite, which is appropriate for datasets up to approximately 100K users. For larger deployments, the data layer abstraction supports migration to PostgreSQL with the following changes:
+</p>
+<ol>
+  <li>Set <code>DATABASE_URL</code> to a PostgreSQL connection string.</li>
+  <li>Run the provided schema migration script to create tables in PostgreSQL.</li>
+  <li>Load data using the bulk import utility.</li>
+</ol>
+<p>
+No changes to segment logic, model code, or route handlers are required. The repository layer translates queries to the appropriate SQL dialect.
+</p>
+
+<h3 class="numbered">Adding Custom Segments</h3>
+<p>
+To add a new segmentation dimension:
+</p>
+<ol>
+  <li>Create a new class that extends <code>Segment</code>.</li>
+  <li>Implement <code>get_data()</code>, <code>classify()</code>, and <code>run()</code>.</li>
+  <li>Register the segment in the segment registry configuration.</li>
+  <li>The progressive filter pipeline and UI will automatically include the new dimension.</li>
+</ol>
+
+<!-- ════════════════════════════════════════════════════════════
+     APPENDIX A
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="appendix-a">Appendix A: Segment Reference</h2>
+
+<table>
+  <tr><th>Slug</th><th>Name</th><th>Chart Type</th><th>Classification Labels</th></tr>
+  <tr><td><code>geographic</code></td><td>Geographic</td><td>Choropleth / Bar</td><td>Northeast, Southeast, Midwest, West, Southwest</td></tr>
+  <tr><td><code>demographic</code></td><td>Demographic</td><td>Stacked Bar</td><td>Age groups (6), Gender (3), User Type (3)</td></tr>
+  <tr><td><code>engagement</code></td><td>Engagement</td><td>Pie / Donut</td><td>Power User, Active, Casual, Dormant, Never Active</td></tr>
+  <tr><td><code>interest</code></td><td>Interest</td><td>Bar</td><td>10 product categories (see Appendix B)</td></tr>
+  <tr><td><code>lifecycle</code></td><td>Lifecycle</td><td>Funnel</td><td>New, Onboarding, Active, Loyal, At-Risk, Dormant, Churned</td></tr>
+  <tr><td><code>rfm</code></td><td>RFM</td><td>Heatmap / Matrix</td><td>Champion, Loyal, Potential Loyalist, At-Risk, Hibernating, Lost</td></tr>
+  <tr><td><code>cohort</code></td><td>Cohort</td><td>Line / Retention Grid</td><td>Registration month (YYYY-MM)</td></tr>
+  <tr><td><code>channel</code></td><td>Channel</td><td>Bar</td><td>Email, Push, Social, Display, Direct, Unknown</td></tr>
+  <tr><td><code>campaign</code></td><td>Campaign</td><td>Bar / Donut</td><td>Enthusiast, Occasional, Passive, Non-Participant</td></tr>
+  <tr><td><code>onboarding</code></td><td>Onboarding</td><td>Funnel / Stacked Bar</td><td>Complete, Almost, Partial, Minimal</td></tr>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════
+     APPENDIX B
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="appendix-b">Appendix B: Product Category Taxonomy</h2>
+
+<table>
+  <tr><th>#</th><th>Category</th><th>Description</th></tr>
+  <tr><td>1</td><td>Electronics</td><td>Consumer electronics, gadgets, computing devices, and accessories</td></tr>
+  <tr><td>2</td><td>Clothing &amp; Apparel</td><td>Fashion, footwear, and clothing accessories</td></tr>
+  <tr><td>3</td><td>Home &amp; Garden</td><td>Furniture, home decor, gardening tools, and household supplies</td></tr>
+  <tr><td>4</td><td>Health &amp; Wellness</td><td>Supplements, fitness equipment, personal care, and medical devices</td></tr>
+  <tr><td>5</td><td>Sports &amp; Outdoors</td><td>Athletic equipment, outdoor recreation, and sportswear</td></tr>
+  <tr><td>6</td><td>Books &amp; Media</td><td>Books, audiobooks, digital media, and educational content</td></tr>
+  <tr><td>7</td><td>Food &amp; Beverage</td><td>Groceries, specialty foods, beverages, and meal kits</td></tr>
+  <tr><td>8</td><td>Beauty &amp; Personal Care</td><td>Cosmetics, skincare, haircare, and grooming products</td></tr>
+  <tr><td>9</td><td>Toys &amp; Games</td><td>Children's toys, board games, puzzles, and hobby supplies</td></tr>
+  <tr><td>10</td><td>Automotive</td><td>Vehicle parts, accessories, maintenance products, and tools</td></tr>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════
+     APPENDIX C
+     ════════════════════════════════════════════════════════════ -->
+<h2 class="numbered" id="appendix-c">Appendix C: Ad Matching Scoring Weights</h2>
+
+<h3>Composite Score Weights</h3>
+<table>
+  <tr><th>Dimension</th><th>Weight</th><th>Score Range</th><th>Description</th></tr>
+  <tr><td>Category Match</td><td>0.35 (35%)</td><td>0 &ndash; 100</td><td>Proportion of segment users whose primary interest matches the ad category</td></tr>
+  <tr><td>Demographic Match</td><td>0.25 (25%)</td><td>0 &ndash; 100</td><td>Overlap between ad target demographics and segment composition</td></tr>
+  <tr><td>Behavioral Match</td><td>0.25 (25%)</td><td>0 &ndash; 100</td><td>Engagement-tier-weighted responsiveness estimate</td></tr>
+  <tr><td>Lifecycle Match</td><td>0.15 (15%)</td><td>0 &ndash; 100</td><td>Alignment between ad objective and segment lifecycle distribution</td></tr>
+</table>
+
+<h3>Behavioral Match Scoring Table</h3>
+<table>
+  <tr><th>Engagement Tier</th><th>Score</th></tr>
+  <tr><td>Power User</td><td>90</td></tr>
+  <tr><td>Active</td><td>75</td></tr>
+  <tr><td>Casual</td><td>50</td></tr>
+  <tr><td>Dormant</td><td>20</td></tr>
+  <tr><td>Never Active</td><td>5</td></tr>
+</table>
+
+<h3>Lifecycle Match Scoring Matrix</h3>
+<table>
+  <tr>
+    <th>Lifecycle Stage</th>
+    <th>Awareness</th><th>Engagement</th><th>Conversion</th><th>Retention</th>
+  </tr>
+  <tr><td>New</td><td>90</td><td>50</td><td>30</td><td>20</td></tr>
+  <tr><td>Onboarding</td><td>80</td><td>70</td><td>40</td><td>30</td></tr>
+  <tr><td>Active</td><td>50</td><td>90</td><td>80</td><td>40</td></tr>
+  <tr><td>Loyal</td><td>30</td><td>60</td><td>90</td><td>50</td></tr>
+  <tr><td>Potential Loyalist</td><td>60</td><td>70</td><td>70</td><td>40</td></tr>
+  <tr><td>At-Risk</td><td>20</td><td>40</td><td>50</td><td>90</td></tr>
+  <tr><td>Dormant</td><td>10</td><td>20</td><td>30</td><td>70</td></tr>
+  <tr><td>Churned</td><td>5</td><td>10</td><td>15</td><td>50</td></tr>
+</table>
+
+<h3>Composite Score Formula</h3>
+<div class="formula">
+composite_score = w<sub>cat</sub> &middot; S<sub>cat</sub> + w<sub>demo</sub> &middot; S<sub>demo</sub> + w<sub>behav</sub> &middot; S<sub>behav</sub> + w<sub>life</sub> &middot; S<sub>life</sub>
+
+where:
+  w<sub>cat</sub>   = 0.35,  S<sub>cat</sub>   = category match score
+  w<sub>demo</sub>  = 0.25,  S<sub>demo</sub>  = demographic match score
+  w<sub>behav</sub> = 0.25,  S<sub>behav</sub> = behavioral match score
+  w<sub>life</sub>  = 0.15,  S<sub>life</sub>  = lifecycle match score
+
+  composite_score &isin; [0, 100]
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════════ -->
+<hr style="margin-top: 3rem; border: none; border-top: 2px solid var(--teal);">
+<p style="font-size: 0.82rem; color: var(--mid); text-align: center; margin-top: 1rem; font-family: 'Helvetica Neue', Arial, sans-serif;">
+  Persona360 Technical Documentation &mdash; Axon Metrics &mdash; Version 1.0 &mdash; March 2026<br>
+  This document is intended for internal use and authorized partners.
+</p>
+
+</body>
+</html>
